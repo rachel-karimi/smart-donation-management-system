@@ -1,5 +1,7 @@
 # AidLink — Smart Donation Management System
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_AidLink-168078?style=for-the-badge)](https://rachel-karimi.github.io/smart-donation-management-system/)
+
 **Software engineering case study · Object-oriented analysis · Architecture · Interactive UX prototype**
 
 AidLink is a system design for coordinating charitable donations, aid requests and community campaigns. It models a traceable workflow from submission and administrative review to rule-based matching, allocation, dispatch and receipt confirmation.
