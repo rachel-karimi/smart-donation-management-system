@@ -1,0 +1,22 @@
+@startuml
+title Deployment
+skinparam shadowing false
+node "Client device" as Client {
+ artifact "Web browser" as Browser
+}
+node "Application host" as Host {
+ artifact "Web application (modular monolith)" as App
+ artifact "Outbox worker" as Worker
+}
+node "Private database host" as Data {
+ database PostgreSQL as DB
+}
+node "Restricted evidence storage" as Store
+node "Backup storage" as Backup
+Browser --> App : HTTPS
+App --> DB : SQL / TLS
+Worker --> DB : SQL / TLS
+App --> Store : authorized object access
+DB --> Backup : scheduled encrypted backup
+note bottom of Host : Proposed topology; no production deployment
+@enduml

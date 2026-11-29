@@ -1,0 +1,231 @@
+@startuml
+title Phase 4 - Content objects
+skinparam shadowing false
+left to right direction
+class RoleDashboard <<ContentObject>> {
+  role
+  summaryMetrics
+  quickActions
+}
+class AccountForm <<ContentObject>> {
+  Email
+  Password
+  Create account()
+  Sign in (demo)()
+}
+RoleDashboard ..> AccountForm
+class RegistrationForm <<ContentObject>> {
+  Email
+  Password
+  Region
+  Role
+  Back to sign in()
+  Submit registration()
+}
+RoleDashboard ..> RegistrationForm
+class DonationForm <<ContentObject>> {
+  Campaign
+  Category
+  Expiry (optional)
+  Quantity
+  Region
+  Unit
+  Cancel()
+  Submit for review()
+}
+RoleDashboard ..> DonationForm
+class RequestForm <<ContentObject>> {
+  Campaign
+  Category
+  Priority evidence
+  Quantity
+  Region
+  Supporting document (optional)
+  Unit
+  Cancel()
+  Submit for review()
+}
+RoleDashboard ..> RequestForm
+class SubmissionDetail <<ContentObject>> {
+  reference
+  approval status
+  category
+  quantity
+  region
+  Back to dashboard()
+}
+RoleDashboard ..> SubmissionDetail
+class ReviewQueue <<ContentObject>> {
+  reference
+  submission type
+  status
+  submitted date
+  Back to dashboard()
+  Open review()
+}
+RoleDashboard ..> ReviewQueue
+class ReviewCard <<ContentObject>> {
+  submission reference
+  evidence summary
+  decision
+  reason
+  verified priority
+  Decision
+  Reason
+  Verified priority (request only)
+  Back to queue()
+  Record decision()
+}
+RoleDashboard ..> ReviewCard
+class MatchProposalCard <<ContentObject>> {
+  donation ID
+  request ID
+  scope
+  region
+  verified priority
+  proposed quantity
+  available quantity
+  outstanding quantity
+  Back to dashboard()
+  Regenerate proposals()
+  Review reservation()
+}
+RoleDashboard ..> MatchProposalCard
+class ReservationForm <<ContentObject>> {
+  donation ID
+  request ID
+  available quantity
+  outstanding quantity
+  reserved amount
+  Cancel()
+  Confirm 6 packages()
+}
+RoleDashboard ..> ReservationForm
+class AllocationCard <<ContentObject>> {
+  allocation ID
+  status
+  category
+  allocated quantity
+  dispatch reference
+  Back to dashboard()
+  Confirm receipt()
+  Record dispatch()
+  Report discrepancy()
+}
+RoleDashboard ..> AllocationCard
+class DispatchForm <<ContentObject>> {
+  Dispatch date
+  Dispatch reference
+  Cancel()
+  Record dispatch()
+}
+RoleDashboard ..> DispatchForm
+class ReceiptForm <<ContentObject>> {
+  Confirmation
+  Cancel()
+  Confirm receipt()
+}
+RoleDashboard ..> ReceiptForm
+class AllocationReview <<ContentObject>> {
+  allocation ID
+  status
+  quantity
+  Back to dashboard()
+  Cancel reserved allocation()
+  Resolve disputed allocation()
+}
+RoleDashboard ..> AllocationReview
+class CampaignForm <<ContentObject>> {
+  Category
+  Description
+  End date
+  Start date
+  Target quantity
+  Title
+  Unit
+  Cancel()
+  Submit for review()
+}
+RoleDashboard ..> CampaignForm
+class CampaignSummary <<ContentObject>> {
+  campaign ID
+  title
+  status
+  target
+  reserved
+  delivered
+  Back to dashboard()
+}
+RoleDashboard ..> CampaignSummary
+class ClosureForm <<ContentObject>> {
+  Reason
+  Cancel()
+  Confirm closure()
+}
+RoleDashboard ..> ClosureForm
+class ReportView <<ContentObject>> {
+  category
+  unit
+  reserved
+  delivered
+  cancelled
+  scope
+  Category
+  Unit
+  Back to dashboard()
+}
+RoleDashboard ..> ReportView
+class NotificationList <<ContentObject>> {
+  message
+  timestamp
+  read status
+  Back to dashboard()
+  Mark demo notification read()
+}
+RoleDashboard ..> NotificationList
+class Feedback <<ContentObject>> {
+  outcome
+  status
+  message
+  Back to allocation review()
+  Back to dashboard()
+  Refresh proposals()
+  Regenerate proposals()
+  Return to queue()
+  Return to sign in()
+}
+RoleDashboard ..> Feedback
+class DisputeForm <<ContentObject>> {
+  Reason
+  Cancel()
+  Submit dispute()
+}
+RoleDashboard ..> DisputeForm
+class CancellationForm <<ContentObject>> {
+  Reason
+  Cancel()
+  Confirm cancellation()
+}
+RoleDashboard ..> CancellationForm
+class ResolutionForm <<ContentObject>> {
+  Evidence / reason
+  Resolution
+  Cancel()
+  Record resolution()
+}
+RoleDashboard ..> ResolutionForm
+class ProfileForm <<ContentObject>> {
+  Email
+  Region
+  Cancel()
+  Save profile()
+}
+RoleDashboard ..> ProfileForm
+class CorrectionDetail <<ContentObject>> {
+  approval state
+  review reason
+  Back to dashboard()
+  Correct and resubmit()
+}
+RoleDashboard ..> CorrectionDetail
+@enduml

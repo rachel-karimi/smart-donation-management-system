@@ -1,0 +1,25 @@
+@startuml
+title Delivery Sequence
+skinparam shadowing false
+actor Recipient as R
+boundary "Recipient UI" as UI
+control AllocationService as AS
+participant "Unit of Work / Repositories" as Repo
+database PostgreSQL as DB
+R -> UI : Confirm receipt or report discrepancy
+UI -> AS : confirm(actor,id) / dispute(actor,id,reason)
+AS -> Repo : begin; lock donation, request, allocation
+Repo -> DB : SELECT FOR UPDATE
+AS -> AS : check owner and status DISPATCHED
+alt authorized and valid
+  AS -> Repo : save DELIVERED or DISPUTED + audit + outbox
+  Repo -> DB : COMMIT
+  AS --> UI : updated status
+else already confirmed with same intent
+  AS -> Repo : end transaction
+  AS --> UI : existing DELIVERED
+else invalid / unauthorized
+  Repo -> DB : ROLLBACK
+  AS --> UI : reject
+end
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+title UC-02 - Submit donation (graph)
+skinparam shadowing false
+left to right direction
+state "S03 Donor dashboard" as S03
+state "S07 Submit donation" as S07
+state "S09 Submission detail" as S09
+state "S38 Submission needs correction" as S38
+[*] --> S03
+S03 --> S07 : continue
+S07 --> S09 : continue
+S09 --> S38 : returned by admin
+S38 --> S07 : correct/resubmit
+@enduml

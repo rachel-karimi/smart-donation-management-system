@@ -1,0 +1,19 @@
+@startuml
+title UC-09 - Resolve or cancel allocation (graph)
+skinparam shadowing false
+left to right direction
+state "S06 Admin dashboard" as S06
+state "S18 Allocation review" as S18
+state "S29 Cancel reservation" as S29
+state "S34 Reservation cancelled" as S34
+state "S30 Resolve dispute" as S30
+state "S35 Resolution recorded" as S35
+[*] --> S06
+S06 --> S18 : continue
+S18 --> S29 : continue
+S29 --> S34 : continue
+S18 --> S30 : disputed allocation
+S30 --> S35 : verified resolution
+S29 --> S18 : cancel
+S30 --> S18 : cancel
+@enduml

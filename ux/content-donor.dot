@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=0.3,labelloc=t,label="Content objects | donor",fontname="DejaVu Sans"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
+edge [color="#56717a",style=dashed];
+Hub [label="Workspace / navigation"];
+RoleDashboard [label="RoleDashboard\n\nAllocation review\nCampaign closure\nCampaign summary\nMatch proposals\nMy allocation\nMy donation\nMy request\nNew campaign\nNew donation\nNew request\nReview queue"];
+Hub -> RoleDashboard;
+DonationForm [label="DonationForm\nCampaign\nCategory\nExpiry (optional)\nQuantity\nRegion\nUnit\nCancel\nSubmit for review"];
+Hub -> DonationForm;
+SubmissionDetail [label="SubmissionDetail\n\nBack to dashboard"];
+Hub -> SubmissionDetail;
+AllocationCard [label="AllocationCard\n\nBack to dashboard\nConfirm receipt\nRecord dispatch\nReport discrepancy"];
+Hub -> AllocationCard;
+DispatchForm [label="DispatchForm\nDispatch date\nDispatch reference\nCancel\nRecord dispatch"];
+Hub -> DispatchForm;
+Feedback [label="Feedback\n\nBack to allocation review\nBack to dashboard\nRefresh proposals\nRegenerate proposals\nReturn to queue\nReturn to sign in"];
+Hub -> Feedback;
+CorrectionDetail [label="CorrectionDetail\n\nBack to dashboard\nCorrect and resubmit"];
+Hub -> CorrectionDetail;
+}

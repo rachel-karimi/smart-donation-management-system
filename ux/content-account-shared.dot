@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=0.3,labelloc=t,label="Content objects | account-shared",fontname="DejaVu Sans"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
+edge [color="#56717a",style=dashed];
+Hub [label="Workspace / navigation"];
+AccountForm [label="AccountForm\nEmail\nPassword\nCreate account\nSign in (demo)"];
+Hub -> AccountForm;
+RegistrationForm [label="RegistrationForm\nEmail\nPassword\nRegion\nRole\nBack to sign in\nSubmit registration"];
+Hub -> RegistrationForm;
+ReportView [label="ReportView\nCategory\nUnit\nBack to dashboard"];
+Hub -> ReportView;
+NotificationList [label="NotificationList\n\nBack to dashboard\nMark demo notification read"];
+Hub -> NotificationList;
+Feedback [label="Feedback\n\nBack to allocation review\nBack to dashboard\nRefresh proposals\nRegenerate proposals\nReturn to queue\nReturn to sign in"];
+Hub -> Feedback;
+ProfileForm [label="ProfileForm\nEmail\nRegion\nCancel\nSave profile"];
+Hub -> ProfileForm;
+}

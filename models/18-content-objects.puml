@@ -1,0 +1,70 @@
+@startuml
+title Content Objects
+skinparam shadowing false
+class AccountForm {
+ email
+ password
+ role
+ region
+}
+class DonationForm {
+ category
+ unit
+ quantity
+ region
+ expiry
+ campaign
+}
+class RequestForm {
+ category
+ unit
+ quantity
+ region
+ priorityEvidence
+}
+class CampaignForm {
+ title
+ category
+ unit
+ target
+ dates
+}
+class ReviewCard {
+ entitySummary
+ evidence
+ decision
+ reason
+}
+class MatchProposalCard {
+ donationId
+ requestId
+ quantity
+ priority
+}
+class AllocationCard {
+ status
+ amount
+ dispatchReference
+}
+class ReportView {
+ filters
+ reserved
+ delivered
+ cancelled
+}
+class NotificationList {
+ message
+ timestamp
+ unread
+}
+class RoleDashboard
+RoleDashboard ..> DonationForm
+RoleDashboard ..> RequestForm
+RoleDashboard ..> CampaignForm
+RoleDashboard ..> ReviewCard
+RoleDashboard ..> MatchProposalCard
+RoleDashboard ..> AllocationCard
+RoleDashboard ..> ReportView
+RoleDashboard ..> NotificationList
+AccountForm ..> RoleDashboard
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+title UC-12 - Close campaign (graph)
+skinparam shadowing false
+left to right direction
+state "S06 Admin dashboard" as S06
+state "S21 Close campaign" as S21
+state "S32 Campaign closed" as S32
+[*] --> S06
+S06 --> S21 : continue
+S21 --> S32 : continue
+S21 --> S06 : cancel
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+title UC-12 - Close campaign (detail)
+skinparam shadowing false
+left to right direction
+class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
+  content : RoleDashboard
+  Review queue()
+  Match proposals()
+  Allocation review()
+  Campaign closure()
+}
+class "S21 Close campaign" as S21 <<NavigationUnit>> {
+  content : ClosureForm
+  Reason
+  Confirm closure()
+  Cancel()
+}
+class "S32 Campaign closed" as S32 <<NavigationUnit>> {
+  content : Feedback
+  Back to dashboard()
+}
+S06 --> S21 : continue
+S21 --> S32 : continue
+S21 --> S06 : cancel
+@enduml

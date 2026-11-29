@@ -1,0 +1,31 @@
+@startuml
+title UC-07 - Dispatch donation (detail)
+skinparam shadowing false
+left to right direction
+class "S03 Donor dashboard" as S03 <<NavigationUnit>> {
+  content : RoleDashboard
+  New donation()
+  My donation()
+  My allocation()
+}
+class "S14 Allocation — donor" as S14 <<NavigationUnit>> {
+  content : AllocationCard
+  Record dispatch()
+  Back to dashboard()
+}
+class "S15 Record dispatch" as S15 <<NavigationUnit>> {
+  content : DispatchForm
+  Dispatch reference
+  Dispatch date
+  Record dispatch()
+  Cancel()
+}
+class "S26 Dispatch recorded" as S26 <<NavigationUnit>> {
+  content : Feedback
+  Back to dashboard()
+}
+S03 --> S14 : continue
+S14 --> S15 : continue
+S15 --> S26 : continue
+S15 --> S14 : cancel / invalid state
+@enduml

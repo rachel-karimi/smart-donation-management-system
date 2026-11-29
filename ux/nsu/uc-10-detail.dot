@@ -1,0 +1,15 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-10 | Manage campaign - detail"];
+node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
+edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+S05 [label="S05 Organization dashboard\nRoleDashboard\nNew campaign\nCampaign summary"];
+S19 [label="S19 Create campaign\nCampaignForm\nTitle\nDescription\nCategory\nUnit\nTarget quantity\nStart date\nEnd date\nSubmit for review\nCancel"];
+S31 [label="S31 Campaign submitted\nFeedback\nBack to dashboard"];
+S20 [label="S20 Campaign summary\nCampaignSummary\nBack to dashboard"];
+S38 [label="S38 Submission needs correction\nCorrectionDetail\nCorrect and resubmit\nBack to dashboard"];
+S05 -> S19 [label="continue"];
+S19 -> S31 [label="continue"];
+S31 -> S20 [label="continue"];
+S31 -> S38 [label="returned by admin"];
+S38 -> S19 [label="correct/resubmit"];
+}

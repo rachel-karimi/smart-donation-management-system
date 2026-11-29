@@ -1,0 +1,39 @@
+@startuml
+title UC-11 - Reports and history (detail)
+skinparam shadowing false
+left to right direction
+class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
+  content : RoleDashboard
+  Review queue()
+  Match proposals()
+  Allocation review()
+  Campaign closure()
+}
+class "S22 Reports & history" as S22 <<NavigationUnit>> {
+  content : ReportView
+  Category
+  Unit
+  Back to dashboard()
+}
+class "S03 Donor dashboard" as S03 <<NavigationUnit>> {
+  content : RoleDashboard
+  New donation()
+  My donation()
+  My allocation()
+}
+class "S04 Recipient dashboard" as S04 <<NavigationUnit>> {
+  content : RoleDashboard
+  New request()
+  My request()
+  My allocation()
+}
+class "S05 Organization dashboard" as S05 <<NavigationUnit>> {
+  content : RoleDashboard
+  New campaign()
+  Campaign summary()
+}
+S06 --> S22 : continue
+S03 --> S22 : own history
+S04 --> S22 : own history
+S05 --> S22 : own campaign summary
+@enduml

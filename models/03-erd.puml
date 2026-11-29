@@ -1,0 +1,106 @@
+@startuml
+title Erd
+skinparam shadowing false
+hide circle
+entity User {
+ * id : UUID <<PK>>
+ --
+ * email : text <<UQ>>
+ * password_hash : text
+ * role : text
+ * account_status : text
+ region : text
+}
+entity Campaign {
+ * id : UUID <<PK>>
+ --
+ * organization_id : UUID <<FK>>
+ * title : text
+ * category : text
+ * unit : text
+ * target_quantity : bigint
+ * approval_status : text
+ * lifecycle : text
+ * start_at : timestamp
+ * end_at : timestamp
+}
+entity Donation {
+ * id : UUID <<PK>>
+ --
+ * donor_id : UUID <<FK>>
+ campaign_id : UUID <<FK>>
+ * category : text
+ * unit : text
+ * quantity : bigint
+ * region : text
+ expires_at : timestamp
+ * approval_status : text
+ approved_at : timestamp
+}
+entity AidRequest {
+ * id : UUID <<PK>>
+ --
+ * recipient_id : UUID <<FK>>
+ campaign_id : UUID <<FK>>
+ * category : text
+ * unit : text
+ * quantity : bigint
+ * region : text
+ verified_priority : integer
+ * approval_status : text
+ approved_at : timestamp
+ evidence_ref : text
+}
+entity Allocation {
+ * id : UUID <<PK>>
+ --
+ * donation_id : UUID <<FK>>
+ * request_id : UUID <<FK>>
+ * command_id : UUID <<UQ>>
+ * quantity : bigint
+ * status : text
+ * reserved_at : timestamp
+ dispatched_at : timestamp
+ delivered_at : timestamp
+ dispatch_ref : text
+}
+entity AuditEvent {
+ * id : UUID <<PK>>
+ --
+ * actor_id : UUID <<FK>>
+ * entity_type : text
+ * entity_id : UUID
+ * action : text
+ reason : text
+ * occurred_at : timestamp
+}
+entity OutboxEvent {
+ * id : UUID <<PK>>
+ --
+ * event_type : text
+ * entity_id : UUID
+ * payload : jsonb
+ * occurred_at : timestamp
+ processed_at : timestamp
+ * attempts : integer
+}
+entity Notification {
+ * id : UUID <<PK>>
+ --
+ * user_id : UUID <<FK>>
+ * event_id : UUID <<FK>>
+ * message : text
+ read_at : timestamp
+}
+User ||--o{ Campaign
+User ||--o{ Donation
+User ||--o{ AidRequest
+Campaign |o--o{ Donation
+Campaign |o--o{ AidRequest
+Donation ||--o{ Allocation
+AidRequest ||--o{ Allocation
+User ||--o{ AuditEvent
+User ||--o{ Notification
+OutboxEvent ||--o{ Notification
+note bottom of Notification : UNIQUE(user_id, event_id)
+@enduml

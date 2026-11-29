@@ -1,0 +1,15 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-04 | Review submission - graph"];
+node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
+edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+S06 [label="S06 Admin dashboard"];
+S10 [label="S10 Review queue"];
+S11 [label="S11 Review submission"];
+S25 [label="S25 Review recorded"];
+start [shape=point,label=""]; start -> S06;
+S06 -> S10 [label="continue"];
+S10 -> S11 [label="continue"];
+S11 -> S25 [label="continue"];
+S25 -> S10 [label="continue"];
+S11 -> S10 [label="cancel"];
+}

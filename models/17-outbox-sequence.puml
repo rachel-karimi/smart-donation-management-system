@@ -1,0 +1,15 @@
+@startuml
+title Outbox Sequence
+skinparam shadowing false
+participant NotificationWorker as Worker
+database PostgreSQL as DB
+Worker -> DB : claim unprocessed event
+Worker -> Worker : derive authorized recipients
+loop each recipient
+  Worker -> DB : insert notification if absent
+UNIQUE(user_id,event_id)
+end
+Worker -> DB : mark event processed
+note over Worker,DB : Failure leaves event retryable;
+notification insert is idempotent.
+@enduml

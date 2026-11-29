@@ -1,0 +1,31 @@
+@startuml
+title UC-06 - Reserve allocation (detail)
+skinparam shadowing false
+left to right direction
+class "S12 Match proposals" as S12 <<NavigationUnit>> {
+  content : MatchProposalCard
+  Review reservation()
+  Regenerate proposals()
+  Back to dashboard()
+}
+class "S13 Confirm reservation" as S13 <<NavigationUnit>> {
+  content : ReservationForm
+  Confirm 6 packages()
+  Cancel()
+}
+class "S18 Allocation review" as S18 <<NavigationUnit>> {
+  content : AllocationReview
+  Cancel reserved allocation()
+  Resolve disputed allocation()
+  Back to dashboard()
+}
+class "S39 Reservation conflict" as S39 <<NavigationUnit>> {
+  content : Feedback
+  Regenerate proposals()
+}
+S12 --> S13 : continue
+S13 --> S18 : continue
+S13 --> S39 : stale/conflict
+S39 --> S12 : refresh
+S13 --> S12 : cancel
+@enduml

@@ -1,0 +1,23 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-01 | Account management - detail"];
+node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
+edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+S01 [label="S01 Sign in\nAccountForm\nEmail\nPassword\nSign in (demo)\nCreate account"];
+S02 [label="S02 Create account\nRegistrationForm\nEmail\nPassword\nRole\nRegion\nSubmit registration\nBack to sign in"];
+S24 [label="S24 Registration submitted\nFeedback\nReturn to sign in"];
+S03 [label="S03 Donor dashboard\nRoleDashboard\nNew donation\nMy donation\nMy allocation"];
+S36 [label="S36 Edit profile\nProfileForm\nEmail\nRegion\nSave profile\nCancel"];
+S37 [label="S37 Profile saved\nFeedback\nBack to dashboard"];
+S04 [label="S04 Recipient dashboard\nRoleDashboard\nNew request\nMy request\nMy allocation"];
+S05 [label="S05 Organization dashboard\nRoleDashboard\nNew campaign\nCampaign summary"];
+S06 [label="S06 Admin dashboard\nRoleDashboard\nReview queue\nMatch proposals\nAllocation review\nCampaign closure"];
+S01 -> S02 [label="continue"];
+S02 -> S24 [label="continue"];
+S24 -> S01 [label="continue"];
+S01 -> S03 [label="continue"];
+S03 -> S36 [label="continue"];
+S36 -> S37 [label="continue"];
+S01 -> S04 [label="recipient sign-in"];
+S01 -> S05 [label="verified organization"];
+S01 -> S06 [label="provisioned admin"];
+}

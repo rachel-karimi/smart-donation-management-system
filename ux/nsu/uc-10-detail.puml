@@ -1,0 +1,40 @@
+@startuml
+title UC-10 - Manage campaign (detail)
+skinparam shadowing false
+left to right direction
+class "S05 Organization dashboard" as S05 <<NavigationUnit>> {
+  content : RoleDashboard
+  New campaign()
+  Campaign summary()
+}
+class "S19 Create campaign" as S19 <<NavigationUnit>> {
+  content : CampaignForm
+  Title
+  Description
+  Category
+  Unit
+  Target quantity
+  Start date
+  End date
+  Submit for review()
+  Cancel()
+}
+class "S31 Campaign submitted" as S31 <<NavigationUnit>> {
+  content : Feedback
+  Back to dashboard()
+}
+class "S20 Campaign summary" as S20 <<NavigationUnit>> {
+  content : CampaignSummary
+  Back to dashboard()
+}
+class "S38 Submission needs correction" as S38 <<NavigationUnit>> {
+  content : CorrectionDetail
+  Correct and resubmit()
+  Back to dashboard()
+}
+S05 --> S19 : continue
+S19 --> S31 : continue
+S31 --> S20 : continue
+S31 --> S38 : returned by admin
+S38 --> S19 : correct/resubmit
+@enduml

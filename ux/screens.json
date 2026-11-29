@@ -1,0 +1,953 @@
+{
+  "S01": {
+    "id": "S01",
+    "title": "Sign in",
+    "role": "Public",
+    "description": "Access your own workspace.",
+    "object": "AccountForm",
+    "fields": [
+      [
+        "Email",
+        "demo@example.test",
+        "email"
+      ],
+      [
+        "Password",
+        "demo-password",
+        "password"
+      ]
+    ],
+    "actions": [
+      [
+        "Sign in (demo)",
+        "S03"
+      ],
+      [
+        "Create account",
+        "S02"
+      ]
+    ],
+    "kind": "form"
+  },
+  "S02": {
+    "id": "S02",
+    "title": "Create account",
+    "role": "Public",
+    "description": "Administrator accounts are provisioned separately.",
+    "object": "RegistrationForm",
+    "fields": [
+      [
+        "Email",
+        "demo@example.test",
+        "email"
+      ],
+      [
+        "Password",
+        "demo-password",
+        "password"
+      ],
+      [
+        "Role",
+        "Donor|Recipient|Organization",
+        "select"
+      ],
+      [
+        "Region",
+        "North district",
+        "text"
+      ]
+    ],
+    "actions": [
+      [
+        "Submit registration",
+        "S24"
+      ],
+      [
+        "Back to sign in",
+        "S01"
+      ]
+    ],
+    "kind": "form"
+  },
+  "S03": {
+    "id": "S03",
+    "title": "Donor dashboard",
+    "role": "Donor",
+    "description": "Track your own donations and deliveries.",
+    "object": "RoleDashboard",
+    "fields": [],
+    "actions": [
+      [
+        "New donation",
+        "S07"
+      ],
+      [
+        "My donation",
+        "S09"
+      ],
+      [
+        "My allocation",
+        "S14"
+      ]
+    ],
+    "kind": "dashboard"
+  },
+  "S04": {
+    "id": "S04",
+    "title": "Recipient dashboard",
+    "role": "Recipient",
+    "description": "Track your own requests and confirm received aid.",
+    "object": "RoleDashboard",
+    "fields": [],
+    "actions": [
+      [
+        "New request",
+        "S08"
+      ],
+      [
+        "My request",
+        "S09"
+      ],
+      [
+        "My allocation",
+        "S16"
+      ]
+    ],
+    "kind": "dashboard"
+  },
+  "S05": {
+    "id": "S05",
+    "title": "Organization dashboard",
+    "role": "Organization",
+    "description": "Manage your verified organization’s campaigns.",
+    "object": "RoleDashboard",
+    "fields": [],
+    "actions": [
+      [
+        "New campaign",
+        "S19"
+      ],
+      [
+        "Campaign summary",
+        "S20"
+      ]
+    ],
+    "kind": "dashboard"
+  },
+  "S06": {
+    "id": "S06",
+    "title": "Admin dashboard",
+    "role": "Admin",
+    "description": "Review submissions and oversee aid allocation.",
+    "object": "RoleDashboard",
+    "fields": [],
+    "actions": [
+      [
+        "Review queue",
+        "S10"
+      ],
+      [
+        "Match proposals",
+        "S12"
+      ],
+      [
+        "Allocation review",
+        "S18"
+      ],
+      [
+        "Campaign closure",
+        "S21"
+      ]
+    ],
+    "kind": "dashboard"
+  },
+  "S07": {
+    "id": "S07",
+    "title": "Submit donation",
+    "role": "Donor",
+    "description": "An approved donation is eligible for matching; submission does not reserve it.",
+    "object": "DonationForm",
+    "fields": [
+      [
+        "Category",
+        "Food|Clothing|Monetary pledge",
+        "select"
+      ],
+      [
+        "Unit",
+        "package|item|minor currency unit",
+        "select"
+      ],
+      [
+        "Quantity",
+        "10",
+        "number"
+      ],
+      [
+        "Region",
+        "North district",
+        "text"
+      ],
+      [
+        "Campaign",
+        "None|C-101 / Food drive",
+        "select"
+      ],
+      [
+        "Expiry (optional)",
+        "2027-01-15",
+        "date"
+      ]
+    ],
+    "actions": [
+      [
+        "Submit for review",
+        "S09"
+      ],
+      [
+        "Cancel",
+        "S03"
+      ]
+    ],
+    "kind": "form"
+  },
+  "S08": {
+    "id": "S08",
+    "title": "Submit aid request",
+    "role": "Recipient",
+    "description": "Priority is verified by an administrator. Supporting evidence is restricted.",
+    "object": "RequestForm",
+    "fields": [
+      [
+        "Category",
+        "Food|Clothing|Monetary pledge",
+        "select"
+      ],
+      [
+        "Unit",
+        "package|item|minor currency unit",
+        "select"
+      ],
+      [
+        "Quantity",
+        "10",
+        "number"
+      ],
+      [
+        "Region",
+        "North district",
+        "text"
+      ],
+      [
+        "Campaign",
+        "None|C-101 / Food drive",
+        "select"
+      ],
+      [
+        "Priority evidence",
+        "Household food assistance (synthetic)",
+        "textarea"
+      ],
+      [
+        "Supporting document (optional)",
+        "",
+        "file"
+      ]
+    ],
+    "actions": [
+      [
+        "Submit for review",
+        "S09"
+      ],
+      [
+        "Cancel",
+        "S04"
+      ]
+    ],
+    "kind": "form"
+  },
+  "S09": {
+    "id": "S09",
+    "title": "Submission detail",
+    "role": "Donor / Recipient",
+    "description": "Illustrative pending record; no matching before approval.",
+    "object": "SubmissionDetail",
+    "fields": [],
+    "actions": [
+      [
+        "Back to dashboard",
+        "HOME"
+      ]
+    ],
+    "kind": "detail"
+  },
+  "S10": {
+    "id": "S10",
+    "title": "Review queue",
+    "role": "Admin",
+    "description": "Review pending donations, requests and campaigns.",
+    "object": "ReviewQueue",
+    "fields": [],
+    "actions": [
+      [
+        "Open review",
+        "S11"
+      ],
+      [
+        "Back to dashboard",
+        "S06"
+      ]
+    ],
+    "kind": "queue"
+  },
+  "S11": {
+    "id": "S11",
+    "title": "Review submission",
+    "role": "Admin",
+    "description": "Inspect evidence only within authorized review. A reason is recorded for every decision.",
+    "object": "ReviewCard",
+    "fields": [
+      [
+        "Verified priority (request only)",
+        "5|4|3|2|1",
+        "select"
+      ],
+      [
+        "Decision",
+        "Approve|Return for correction|Reject",
+        "select"
+      ],
+      [
+        "Reason",
+        "Evidence reviewed (synthetic)",
+        "textarea"
+      ]
+    ],
+    "actions": [
+      [
+        "Record decision",
+        "S25"
+      ],
+      [
+        "Back to queue",
+        "S10"
+      ]
+    ],
+    "kind": "form"
+  },
+  "S12": {
+    "id": "S12",
+    "title": "Match proposals",
+    "role": "Admin",
+    "description": "Read-only proposals; only compatible approved records appear.",
+    "object": "MatchProposalCard",
+    "fields": [],
+    "actions": [
+      [
+        "Review reservation",
+        "S13"
+      ],
+      [
+        "Regenerate proposals",
+        "S12"
+      ],
+      [
+        "Back to dashboard",
+        "S06"
+      ]
+    ],
+    "kind": "matches"
+  },
+  "S13": {
+    "id": "S13",
+    "title": "Confirm reservation",
+    "role": "Admin",
+    "description": "Recheck quantities, expiry, scope and approval in a transaction. A stale proposal makes no change.",
+    "object": "ReservationForm",
+    "fields": [],
+    "actions": [
+      [
+        "Confirm 6 packages",
+        "S18"
+      ],
+      [
+        "Cancel",
+        "S12"
+      ]
+    ],
+    "kind": "reserve"
+  },
+  "S14": {
+    "id": "S14",
+    "title": "Allocation — donor",
+    "role": "Donor",
+    "description": "Reserved allocation A-101. Only the owning donor may record dispatch.",
+    "object": "AllocationCard",
+    "fields": [],
+    "actions": [
+      [
+        "Record dispatch",
+        "S15"
+      ],
+      [
+        "Back to dashboard",
+        "S03"
+      ]
+    ],
+    "kind": "allocation"
+  },
+  "S15": {
+    "id": "S15",
+    "title": "Record dispatch",
+    "role": "Donor",
+    "description": "Expired reserved donations require administrative review before dispatch.",
+    "object": "DispatchForm",
+    "fields": [
+      [
+        "Dispatch reference",
+        "DEMO-001",
+        "text"
+      ],
+      [
+        "Dispatch date",
+        "2026-11-29",
+        "date"
+      ]
+    ],
+    "actions": [
+      [
+        "Record dispatch",
+        "S26"
+      ],
+      [
+        "Cancel",
+        "S14"
+      ]
+    ],
+    "kind": "form"
+  },
+  "S16": {
+    "id": "S16",
+    "title": "Allocation — recipient",
+    "role": "Recipient",
+    "description": "Dispatched allocation A-101. Confirm full receipt or report a discrepancy.",
+    "object": "AllocationCard",
+    "fields": [],
+    "actions": [
+      [
+        "Confirm receipt",
+        "S17"
+      ],
+      [
+        "Report discrepancy",
+        "S27"
+      ],
+      [
+        "Back to dashboard",
+        "S04"
+      ]
+    ],
+    "kind": "allocation"
+  },
+  "S17": {
+    "id": "S17",
+    "title": "Confirm full receipt",
+    "role": "Recipient",
+    "description": "Confirm only if all 6 packages were received. Partial receipt is not supported.",
+    "object": "ReceiptForm",
+    "fields": [
+      [
+        "Confirmation",
+        "I received all 6 packages",
+        "checkbox"
+      ]
+    ],
+    "actions": [
+      [
+        "Confirm receipt",
+        "S28"
+      ],
+      [
+        "Cancel",
+        "S16"
+      ]
+    ],
+    "kind": "form"
+  },
+  "S18": {
+    "id": "S18",
+    "title": "Allocation review",
+    "role": "Admin",
+    "description": "Select a reserved allocation to cancel before dispatch or a disputed allocation to resolve.",
+    "object": "AllocationReview",
+    "fields": [],
+    "actions": [
+      [
+        "Cancel reserved allocation",
+        "S29"
+      ],
+      [
+        "Resolve disputed allocation",
+        "S30"
+      ],
+      [
+        "Back to dashboard",
+        "S06"
+      ]
+    ],
+    "kind": "adminallocation"
+  },
+  "S19": {
+    "id": "S19",
+    "title": "Create campaign",
+    "role": "Organization",
+    "description": "Only verified organizations may submit. Campaign targets use one category and unit.",
+    "object": "CampaignForm",
+    "fields": [
+      [
+        "Title",
+        "Winter food drive",
+        "text"
+      ],
+      [
+        "Description",
+        "Collect food packages for local households.",
+        "textarea"
+      ],
+      [
+        "Category",
+        "Food|Clothing|Monetary pledge",
+        "select"
+      ],
+      [
+        "Unit",
+        "package|item|minor currency unit",
+        "select"
+      ],
+      [
+        "Target quantity",
+        "100",
+        "number"
+      ],
+      [
+        "Start date",
+        "2026-12-01",
+        "date"
+      ],
+      [
+        "End date",
+        "2027-01-31",
+        "date"
+      ]
+    ],
+    "actions": [
+      [
+        "Submit for review",
+        "S31"
+      ],
+      [
+        "Cancel",
+        "S05"
+      ]
+    ],
+    "kind": "form"
+  },
+  "S20": {
+    "id": "S20",
+    "title": "Campaign summary",
+    "role": "Organization",
+    "description": "Only own campaigns. Target attainment does not automatically close a campaign.",
+    "object": "CampaignSummary",
+    "fields": [],
+    "actions": [
+      [
+        "Back to dashboard",
+        "S05"
+      ]
+    ],
+    "kind": "campaign"
+  },
+  "S21": {
+    "id": "S21",
+    "title": "Close campaign",
+    "role": "Admin",
+    "description": "Closure prevents new pledges and requests; existing allocations may finish.",
+    "object": "ClosureForm",
+    "fields": [
+      [
+        "Reason",
+        "Campaign period ended (synthetic)",
+        "textarea"
+      ]
+    ],
+    "actions": [
+      [
+        "Confirm closure",
+        "S32"
+      ],
+      [
+        "Cancel",
+        "S06"
+      ]
+    ],
+    "kind": "form"
+  },
+  "S22": {
+    "id": "S22",
+    "title": "Reports & history",
+    "role": "All authenticated",
+    "description": "Role-scoped records, separated by category and unit; never sum incompatible units.",
+    "object": "ReportView",
+    "fields": [
+      [
+        "Category",
+        "Food|Clothing|Monetary pledge",
+        "select"
+      ],
+      [
+        "Unit",
+        "package|item|minor currency unit",
+        "select"
+      ]
+    ],
+    "actions": [
+      [
+        "Back to dashboard",
+        "HOME"
+      ]
+    ],
+    "kind": "report"
+  },
+  "S23": {
+    "id": "S23",
+    "title": "Notifications",
+    "role": "All authenticated",
+    "description": "Only the signed-in user’s notifications.",
+    "object": "NotificationList",
+    "fields": [],
+    "actions": [
+      [
+        "Mark demo notification read",
+        "S23"
+      ],
+      [
+        "Back to dashboard",
+        "HOME"
+      ]
+    ],
+    "kind": "notifications"
+  },
+  "S24": {
+    "id": "S24",
+    "title": "Registration submitted",
+    "role": "Public",
+    "description": "Organization activation requires verification. Donor/recipient may sign in when active.",
+    "object": "Feedback",
+    "fields": [],
+    "actions": [
+      [
+        "Return to sign in",
+        "S01"
+      ]
+    ],
+    "kind": "feedback"
+  },
+  "S25": {
+    "id": "S25",
+    "title": "Review recorded",
+    "role": "Admin",
+    "description": "Decision recorded; owner notification queued. Returned submissions may be corrected.",
+    "object": "Feedback",
+    "fields": [],
+    "actions": [
+      [
+        "Return to queue",
+        "S10"
+      ]
+    ],
+    "kind": "feedback"
+  },
+  "S26": {
+    "id": "S26",
+    "title": "Dispatch recorded",
+    "role": "Donor",
+    "description": "Status: DISPATCHED. Recipient notification queued.",
+    "object": "Feedback",
+    "fields": [],
+    "actions": [
+      [
+        "Back to dashboard",
+        "S03"
+      ]
+    ],
+    "kind": "feedback"
+  },
+  "S27": {
+    "id": "S27",
+    "title": "Report discrepancy",
+    "role": "Recipient",
+    "description": "Reservation remains held while the administrator investigates.",
+    "object": "DisputeForm",
+    "fields": [
+      [
+        "Reason",
+        "Quantity discrepancy (synthetic)",
+        "textarea"
+      ]
+    ],
+    "actions": [
+      [
+        "Submit dispute",
+        "S33"
+      ],
+      [
+        "Cancel",
+        "S16"
+      ]
+    ],
+    "kind": "form"
+  },
+  "S28": {
+    "id": "S28",
+    "title": "Receipt confirmed",
+    "role": "Recipient",
+    "description": "Status: DELIVERED. Quantity moves from reserved to delivered once.",
+    "object": "Feedback",
+    "fields": [],
+    "actions": [
+      [
+        "Back to dashboard",
+        "S04"
+      ]
+    ],
+    "kind": "feedback"
+  },
+  "S29": {
+    "id": "S29",
+    "title": "Cancel reservation",
+    "role": "Admin",
+    "description": "Only RESERVED allocations can be cancelled before dispatch.",
+    "object": "CancellationForm",
+    "fields": [
+      [
+        "Reason",
+        "Donor unable to dispatch (synthetic)",
+        "textarea"
+      ]
+    ],
+    "actions": [
+      [
+        "Confirm cancellation",
+        "S34"
+      ],
+      [
+        "Cancel",
+        "S18"
+      ]
+    ],
+    "kind": "form"
+  },
+  "S30": {
+    "id": "S30",
+    "title": "Resolve dispute",
+    "role": "Admin",
+    "description": "Cancel only after verified return or no delivery; otherwise confirm full receipt if verified.",
+    "object": "ResolutionForm",
+    "fields": [
+      [
+        "Resolution",
+        "Verify full receipt|Verify return or no delivery",
+        "select"
+      ],
+      [
+        "Evidence / reason",
+        "Reviewed supporting evidence (synthetic)",
+        "textarea"
+      ]
+    ],
+    "actions": [
+      [
+        "Record resolution",
+        "S35"
+      ],
+      [
+        "Cancel",
+        "S18"
+      ]
+    ],
+    "kind": "form"
+  },
+  "S31": {
+    "id": "S31",
+    "title": "Campaign submitted",
+    "role": "Organization",
+    "description": "Status: PENDING_REVIEW. No new pledges until active and within dates.",
+    "object": "Feedback",
+    "fields": [],
+    "actions": [
+      [
+        "Back to dashboard",
+        "S05"
+      ]
+    ],
+    "kind": "feedback"
+  },
+  "S32": {
+    "id": "S32",
+    "title": "Campaign closed",
+    "role": "Admin",
+    "description": "Status: CLOSED. Existing allocations can finish.",
+    "object": "Feedback",
+    "fields": [],
+    "actions": [
+      [
+        "Back to dashboard",
+        "S06"
+      ]
+    ],
+    "kind": "feedback"
+  },
+  "S33": {
+    "id": "S33",
+    "title": "Dispute submitted",
+    "role": "Recipient",
+    "description": "Status: DISPUTED. Reserved quantity remains held.",
+    "object": "Feedback",
+    "fields": [],
+    "actions": [
+      [
+        "Back to dashboard",
+        "S04"
+      ]
+    ],
+    "kind": "feedback"
+  },
+  "S34": {
+    "id": "S34",
+    "title": "Reservation cancelled",
+    "role": "Admin",
+    "description": "Status: CANCELLED. Reserved quantity released.",
+    "object": "Feedback",
+    "fields": [],
+    "actions": [
+      [
+        "Back to dashboard",
+        "S06"
+      ]
+    ],
+    "kind": "feedback"
+  },
+  "S35": {
+    "id": "S35",
+    "title": "Resolution recorded",
+    "role": "Admin",
+    "description": "Outcome depends on verified resolution; audit and notification queued.",
+    "object": "Feedback",
+    "fields": [],
+    "actions": [
+      [
+        "Back to allocation review",
+        "S18"
+      ]
+    ],
+    "kind": "feedback"
+  },
+  "S36": {
+    "id": "S36",
+    "title": "Edit profile",
+    "role": "All authenticated",
+    "description": "Edit own contact information; role is not self-editable.",
+    "object": "ProfileForm",
+    "fields": [
+      [
+        "Email",
+        "demo@example.test",
+        "email"
+      ],
+      [
+        "Region",
+        "North district",
+        "text"
+      ]
+    ],
+    "actions": [
+      [
+        "Save profile",
+        "S37"
+      ],
+      [
+        "Cancel",
+        "HOME"
+      ]
+    ],
+    "kind": "form"
+  },
+  "S37": {
+    "id": "S37",
+    "title": "Profile saved",
+    "role": "All authenticated",
+    "description": "Own profile updated in the design scenario.",
+    "object": "Feedback",
+    "fields": [],
+    "actions": [
+      [
+        "Back to dashboard",
+        "HOME"
+      ]
+    ],
+    "kind": "feedback"
+  },
+  "S38": {
+    "id": "S38",
+    "title": "Submission needs correction",
+    "role": "Donor / Recipient / Organization",
+    "description": "Status: RETURNED. Review the administrator reason, then edit and resubmit. Approved items cannot be materially edited.",
+    "object": "CorrectionDetail",
+    "fields": [],
+    "actions": [
+      [
+        "Correct and resubmit",
+        "CORRECT"
+      ],
+      [
+        "Back to dashboard",
+        "HOME"
+      ]
+    ],
+    "kind": "correction"
+  },
+  "S39": {
+    "id": "S39",
+    "title": "Reservation conflict",
+    "role": "Admin",
+    "description": "The proposal became stale; no quantity changed. Refresh the candidate list.",
+    "object": "Feedback",
+    "fields": [],
+    "actions": [
+      [
+        "Regenerate proposals",
+        "S12"
+      ]
+    ],
+    "kind": "feedback"
+  },
+  "S40": {
+    "id": "S40",
+    "title": "No compatible proposals",
+    "role": "Admin",
+    "description": "No approved matching pair found in the selected scope. No reservation created.",
+    "object": "Feedback",
+    "fields": [],
+    "actions": [
+      [
+        "Refresh proposals",
+        "S12"
+      ],
+      [
+        "Back to dashboard",
+        "S06"
+      ]
+    ],
+    "kind": "feedback"
+  }
+}

@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-13 | Read notifications - graph"];
+node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
+edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+S06 [label="S06 Admin dashboard"];
+S23 [label="S23 Notifications"];
+S03 [label="S03 Donor dashboard"];
+S04 [label="S04 Recipient dashboard"];
+S05 [label="S05 Organization dashboard"];
+start [shape=point,label=""]; start -> S06;
+S06 -> S23 [label="continue"];
+S03 -> S23 [label="own notifications"];
+S04 -> S23 [label="own notifications"];
+S05 -> S23 [label="own notifications"];
+S23 -> S23 [label="mark read"];
+}

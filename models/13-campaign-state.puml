@@ -1,0 +1,13 @@
+@startuml
+title Campaign State
+skinparam shadowing false
+[*] --> PENDING_REVIEW : verified organization submits
+PENDING_REVIEW --> RETURNED : admin returns
+RETURNED --> PENDING_REVIEW : correct/resubmit
+PENDING_REVIEW --> REJECTED : admin rejects
+PENDING_REVIEW --> ACTIVE : admin approves
+ACTIVE --> CLOSED : admin closes
+note right of ACTIVE : New pledges only within date interval
+and matching category/unit
+note right of CLOSED : Existing allocations may finish
+@enduml

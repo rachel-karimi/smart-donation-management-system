@@ -1,0 +1,13 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-07 | Dispatch donation - detail"];
+node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
+edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+S03 [label="S03 Donor dashboard\nRoleDashboard\nNew donation\nMy donation\nMy allocation"];
+S14 [label="S14 Allocation — donor\nAllocationCard\nRecord dispatch\nBack to dashboard"];
+S15 [label="S15 Record dispatch\nDispatchForm\nDispatch reference\nDispatch date\nRecord dispatch\nCancel"];
+S26 [label="S26 Dispatch recorded\nFeedback\nBack to dashboard"];
+S03 -> S14 [label="continue"];
+S14 -> S15 [label="continue"];
+S15 -> S26 [label="continue"];
+S15 -> S14 [label="cancel / invalid state"];
+}

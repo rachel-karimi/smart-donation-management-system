@@ -1,0 +1,19 @@
+@startuml
+title Context
+skinparam shadowing false
+left to right direction
+actor Donor as D
+actor Recipient as R
+actor Organization as O
+actor Administrator as A
+rectangle "Smart Donation Management System" as S
+D --> S : donations / dispatch
+S --> D : status / notifications
+R --> S : requests / receipts
+S --> R : status / notifications
+O --> S : campaigns
+S --> O : campaign summaries
+A --> S : reviews / allocations
+S --> A : proposals / reports
+note bottom of S : External payment, identity and SMS integration excluded from v2
+@enduml

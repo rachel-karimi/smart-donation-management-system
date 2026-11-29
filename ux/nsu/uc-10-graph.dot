@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-10 | Manage campaign - graph"];
+node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
+edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+S05 [label="S05 Organization dashboard"];
+S19 [label="S19 Create campaign"];
+S31 [label="S31 Campaign submitted"];
+S20 [label="S20 Campaign summary"];
+S38 [label="S38 Submission needs correction"];
+start [shape=point,label=""]; start -> S05;
+S05 -> S19 [label="continue"];
+S19 -> S31 [label="continue"];
+S31 -> S20 [label="continue"];
+S31 -> S38 [label="returned by admin"];
+S38 -> S19 [label="correct/resubmit"];
+}

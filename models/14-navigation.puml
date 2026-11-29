@@ -1,0 +1,22 @@
+@startuml
+title Navigation
+skinparam shadowing false
+start
+:Sign in / Register;
+:Role dashboard;
+switch (Role?)
+case (Donor)
+ :Donation form / own allocations;
+ :Pending detail / dispatch;
+case (Recipient)
+ :Request form / own allocations;
+ :Pending detail / receipt or dispute;
+case (Organization)
+ :Campaign form / own campaign summary;
+case (Administrator)
+ :Review queue / match proposals / disputes;
+ :Decision / reserve / resolve / close campaign;
+endswitch
+:Role-scoped history and notifications;
+stop
+@enduml

@@ -1,0 +1,69 @@
+@startuml
+title UC-01 - Account management (detail)
+skinparam shadowing false
+left to right direction
+class "S01 Sign in" as S01 <<NavigationUnit>> {
+  content : AccountForm
+  Email
+  Password
+  Sign in (demo)()
+  Create account()
+}
+class "S02 Create account" as S02 <<NavigationUnit>> {
+  content : RegistrationForm
+  Email
+  Password
+  Role
+  Region
+  Submit registration()
+  Back to sign in()
+}
+class "S24 Registration submitted" as S24 <<NavigationUnit>> {
+  content : Feedback
+  Return to sign in()
+}
+class "S03 Donor dashboard" as S03 <<NavigationUnit>> {
+  content : RoleDashboard
+  New donation()
+  My donation()
+  My allocation()
+}
+class "S36 Edit profile" as S36 <<NavigationUnit>> {
+  content : ProfileForm
+  Email
+  Region
+  Save profile()
+  Cancel()
+}
+class "S37 Profile saved" as S37 <<NavigationUnit>> {
+  content : Feedback
+  Back to dashboard()
+}
+class "S04 Recipient dashboard" as S04 <<NavigationUnit>> {
+  content : RoleDashboard
+  New request()
+  My request()
+  My allocation()
+}
+class "S05 Organization dashboard" as S05 <<NavigationUnit>> {
+  content : RoleDashboard
+  New campaign()
+  Campaign summary()
+}
+class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
+  content : RoleDashboard
+  Review queue()
+  Match proposals()
+  Allocation review()
+  Campaign closure()
+}
+S01 --> S02 : continue
+S02 --> S24 : continue
+S24 --> S01 : continue
+S01 --> S03 : continue
+S03 --> S36 : continue
+S36 --> S37 : continue
+S01 --> S04 : recipient sign-in
+S01 --> S05 : verified organization
+S01 --> S06 : provisioned admin
+@enduml

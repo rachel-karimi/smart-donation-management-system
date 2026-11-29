@@ -1,0 +1,14 @@
+@startuml
+title UC-03 - Submit request (graph)
+skinparam shadowing false
+left to right direction
+state "S04 Recipient dashboard" as S04
+state "S08 Submit aid request" as S08
+state "S09 Submission detail" as S09
+state "S38 Submission needs correction" as S38
+[*] --> S04
+S04 --> S08 : continue
+S08 --> S09 : continue
+S09 --> S38 : returned by admin
+S38 --> S08 : correct/resubmit
+@enduml

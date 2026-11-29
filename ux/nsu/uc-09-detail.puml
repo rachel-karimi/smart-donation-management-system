@@ -1,0 +1,46 @@
+@startuml
+title UC-09 - Resolve or cancel allocation (detail)
+skinparam shadowing false
+left to right direction
+class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
+  content : RoleDashboard
+  Review queue()
+  Match proposals()
+  Allocation review()
+  Campaign closure()
+}
+class "S18 Allocation review" as S18 <<NavigationUnit>> {
+  content : AllocationReview
+  Cancel reserved allocation()
+  Resolve disputed allocation()
+  Back to dashboard()
+}
+class "S29 Cancel reservation" as S29 <<NavigationUnit>> {
+  content : CancellationForm
+  Reason
+  Confirm cancellation()
+  Cancel()
+}
+class "S34 Reservation cancelled" as S34 <<NavigationUnit>> {
+  content : Feedback
+  Back to dashboard()
+}
+class "S30 Resolve dispute" as S30 <<NavigationUnit>> {
+  content : ResolutionForm
+  Resolution
+  Evidence / reason
+  Record resolution()
+  Cancel()
+}
+class "S35 Resolution recorded" as S35 <<NavigationUnit>> {
+  content : Feedback
+  Back to allocation review()
+}
+S06 --> S18 : continue
+S18 --> S29 : continue
+S29 --> S34 : continue
+S18 --> S30 : disputed allocation
+S30 --> S35 : verified resolution
+S29 --> S18 : cancel
+S30 --> S18 : cancel
+@enduml

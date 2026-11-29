@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=0.3,labelloc=t,label="Content objects | recipient",fontname="DejaVu Sans"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
+edge [color="#56717a",style=dashed];
+Hub [label="Workspace / navigation"];
+RoleDashboard [label="RoleDashboard\n\nAllocation review\nCampaign closure\nCampaign summary\nMatch proposals\nMy allocation\nMy donation\nMy request\nNew campaign\nNew donation\nNew request\nReview queue"];
+Hub -> RoleDashboard;
+RequestForm [label="RequestForm\nCampaign\nCategory\nPriority evidence\nQuantity\nRegion\nSupporting document (optional)\nUnit\nCancel\nSubmit for review"];
+Hub -> RequestForm;
+SubmissionDetail [label="SubmissionDetail\n\nBack to dashboard"];
+Hub -> SubmissionDetail;
+AllocationCard [label="AllocationCard\n\nBack to dashboard\nConfirm receipt\nRecord dispatch\nReport discrepancy"];
+Hub -> AllocationCard;
+ReceiptForm [label="ReceiptForm\nConfirmation\nCancel\nConfirm receipt"];
+Hub -> ReceiptForm;
+DisputeForm [label="DisputeForm\nReason\nCancel\nSubmit dispute"];
+Hub -> DisputeForm;
+Feedback [label="Feedback\n\nBack to allocation review\nBack to dashboard\nRefresh proposals\nRegenerate proposals\nReturn to queue\nReturn to sign in"];
+Hub -> Feedback;
+CorrectionDetail [label="CorrectionDetail\n\nBack to dashboard\nCorrect and resubmit"];
+Hub -> CorrectionDetail;
+}

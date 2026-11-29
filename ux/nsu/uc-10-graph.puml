@@ -1,0 +1,16 @@
+@startuml
+title UC-10 - Manage campaign (graph)
+skinparam shadowing false
+left to right direction
+state "S05 Organization dashboard" as S05
+state "S19 Create campaign" as S19
+state "S31 Campaign submitted" as S31
+state "S20 Campaign summary" as S20
+state "S38 Submission needs correction" as S38
+[*] --> S05
+S05 --> S19 : continue
+S19 --> S31 : continue
+S31 --> S20 : continue
+S31 --> S38 : returned by admin
+S38 --> S19 : correct/resubmit
+@enduml

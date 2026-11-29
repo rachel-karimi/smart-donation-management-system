@@ -1,0 +1,72 @@
+@startuml
+title Domain
+skinparam shadowing false
+hide methods
+class User { 
+ id: UUID
+ role: Role
+ accountStatus: AccountStatus
+}
+class Donation {
+ id: UUID
+ category: String
+ unit: String
+ quantity: Integer
+ region: String
+ expiresAt: Instant
+ approvalStatus: ApprovalStatus
+}
+class AidRequest {
+ id: UUID
+ category: String
+ unit: String
+ quantity: Integer
+ region: String
+ verifiedPriority: Integer
+ approvalStatus: ApprovalStatus
+}
+class Campaign {
+ id: UUID
+ title: String
+ category: String
+ unit: String
+ targetQuantity: Integer
+ approvalStatus: ApprovalStatus
+ lifecycle: CampaignLifecycle
+}
+class Allocation {
+ id: UUID
+ quantity: Integer
+ status: AllocationStatus
+ commandId: UUID
+}
+class Notification {
+ id: UUID
+ message: String
+ readAt: Instant
+}
+class AuditEvent {
+ id: UUID
+ action: String
+ occurredAt: Instant
+}
+class OutboxEvent {
+ id: UUID
+ eventType: String
+ processedAt: Instant
+}
+User "1" -- "0..*" Donation : donor
+User "1" -- "0..*" AidRequest : recipient
+User "1" -- "0..*" Campaign : organization
+Campaign "0..1" -- "0..*" Donation
+Campaign "0..1" -- "0..*" AidRequest
+Donation "1" -- "0..*" Allocation
+AidRequest "1" -- "0..*" Allocation
+User "1" -- "0..*" Notification
+User "1" -- "0..*" AuditEvent : actor
+OutboxEvent "1" -- "0..*" Notification
+note bottom of Allocation
+  Quantity must be positive.
+  Remaining = total - reserved - delivered.
+end note
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+title Reservation Sequence
+skinparam shadowing false
+actor Administrator as Admin
+boundary "Admin UI" as UI
+control AllocationService as AS
+participant "Unit of Work / Repositories" as Repo
+database PostgreSQL as DB
+Admin -> UI : Confirm proposed quantity
+UI -> AS : reserve(actor, commandId, proposal)
+AS -> AS : authorize and validate q > 0
+AS -> Repo : begin; lock donation then request
+Repo -> DB : BEGIN; SELECT FOR UPDATE
+AS -> Repo : findByCommandId(commandId)
+alt same command and payload
+  AS -> Repo : end transaction
+  AS --> UI : existing allocation
+else new command
+  AS -> Repo : read approval, compatibility and balances
+  alt eligible and sufficient balance
+    AS -> Repo : save allocation + audit + outbox
+    Repo -> DB : INSERT records; COMMIT
+    AS --> UI : RESERVED allocation
+  else invalid / stale
+    Repo -> DB : ROLLBACK
+    AS --> UI : conflict
+  end
+else same command different payload
+  Repo -> DB : ROLLBACK
+  AS --> UI : conflict
+end
+note over Repo,DB : Unique command conflict: rollback and compare prior payload.
+@enduml

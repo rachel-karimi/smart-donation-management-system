@@ -1,0 +1,24 @@
+@startuml
+title UC-01 - Account management (graph)
+skinparam shadowing false
+left to right direction
+state "S01 Sign in" as S01
+state "S02 Create account" as S02
+state "S24 Registration submitted" as S24
+state "S03 Donor dashboard" as S03
+state "S36 Edit profile" as S36
+state "S37 Profile saved" as S37
+state "S04 Recipient dashboard" as S04
+state "S05 Organization dashboard" as S05
+state "S06 Admin dashboard" as S06
+[*] --> S01
+S01 --> S02 : continue
+S02 --> S24 : continue
+S24 --> S01 : continue
+S01 --> S03 : continue
+S03 --> S36 : continue
+S36 --> S37 : continue
+S01 --> S04 : recipient sign-in
+S01 --> S05 : verified organization
+S01 --> S06 : provisioned admin
+@enduml

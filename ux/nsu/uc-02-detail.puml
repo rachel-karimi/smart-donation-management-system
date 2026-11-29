@@ -1,0 +1,35 @@
+@startuml
+title UC-02 - Submit donation (detail)
+skinparam shadowing false
+left to right direction
+class "S03 Donor dashboard" as S03 <<NavigationUnit>> {
+  content : RoleDashboard
+  New donation()
+  My donation()
+  My allocation()
+}
+class "S07 Submit donation" as S07 <<NavigationUnit>> {
+  content : DonationForm
+  Category
+  Unit
+  Quantity
+  Region
+  Campaign
+  Expiry (optional)
+  Submit for review()
+  Cancel()
+}
+class "S09 Submission detail" as S09 <<NavigationUnit>> {
+  content : SubmissionDetail
+  Back to dashboard()
+}
+class "S38 Submission needs correction" as S38 <<NavigationUnit>> {
+  content : CorrectionDetail
+  Correct and resubmit()
+  Back to dashboard()
+}
+S03 --> S07 : continue
+S07 --> S09 : continue
+S09 --> S38 : returned by admin
+S38 --> S07 : correct/resubmit
+@enduml

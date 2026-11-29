@@ -1,0 +1,36 @@
+@startuml
+title UC-03 - Submit request (detail)
+skinparam shadowing false
+left to right direction
+class "S04 Recipient dashboard" as S04 <<NavigationUnit>> {
+  content : RoleDashboard
+  New request()
+  My request()
+  My allocation()
+}
+class "S08 Submit aid request" as S08 <<NavigationUnit>> {
+  content : RequestForm
+  Category
+  Unit
+  Quantity
+  Region
+  Campaign
+  Priority evidence
+  Supporting document (optional)
+  Submit for review()
+  Cancel()
+}
+class "S09 Submission detail" as S09 <<NavigationUnit>> {
+  content : SubmissionDetail
+  Back to dashboard()
+}
+class "S38 Submission needs correction" as S38 <<NavigationUnit>> {
+  content : CorrectionDetail
+  Correct and resubmit()
+  Back to dashboard()
+}
+S04 --> S08 : continue
+S08 --> S09 : continue
+S09 --> S38 : returned by admin
+S38 --> S08 : correct/resubmit
+@enduml

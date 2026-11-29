@@ -1,0 +1,19 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-09 | Resolve or cancel allocation - graph"];
+node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
+edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+S06 [label="S06 Admin dashboard"];
+S18 [label="S18 Allocation review"];
+S29 [label="S29 Cancel reservation"];
+S34 [label="S34 Reservation cancelled"];
+S30 [label="S30 Resolve dispute"];
+S35 [label="S35 Resolution recorded"];
+start [shape=point,label=""]; start -> S06;
+S06 -> S18 [label="continue"];
+S18 -> S29 [label="continue"];
+S29 -> S34 [label="continue"];
+S18 -> S30 [label="disputed allocation"];
+S30 -> S35 [label="verified resolution"];
+S29 -> S18 [label="cancel"];
+S30 -> S18 [label="cancel"];
+}

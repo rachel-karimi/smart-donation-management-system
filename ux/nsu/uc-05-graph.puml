@@ -1,0 +1,12 @@
+@startuml
+title UC-05 - Propose match (graph)
+skinparam shadowing false
+left to right direction
+state "S06 Admin dashboard" as S06
+state "S12 Match proposals" as S12
+state "S40 No compatible proposals" as S40
+[*] --> S06
+S06 --> S12 : continue
+S12 --> S40 : no match
+S40 --> S12 : refresh
+@enduml

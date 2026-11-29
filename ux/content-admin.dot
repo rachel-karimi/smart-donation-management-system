@@ -1,0 +1,26 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=0.3,labelloc=t,label="Content objects | admin",fontname="DejaVu Sans"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
+edge [color="#56717a",style=dashed];
+Hub [label="Workspace / navigation"];
+RoleDashboard [label="RoleDashboard\n\nAllocation review\nCampaign closure\nCampaign summary\nMatch proposals\nMy allocation\nMy donation\nMy request\nNew campaign\nNew donation\nNew request\nReview queue"];
+Hub -> RoleDashboard;
+ReviewQueue [label="ReviewQueue\n\nBack to dashboard\nOpen review"];
+Hub -> ReviewQueue;
+ReviewCard [label="ReviewCard\nDecision\nReason\nVerified priority (request only)\nBack to queue\nRecord decision"];
+Hub -> ReviewCard;
+MatchProposalCard [label="MatchProposalCard\n\nBack to dashboard\nRegenerate proposals\nReview reservation"];
+Hub -> MatchProposalCard;
+ReservationForm [label="ReservationForm\n\nCancel\nConfirm 6 packages"];
+Hub -> ReservationForm;
+AllocationReview [label="AllocationReview\n\nBack to dashboard\nCancel reserved allocation\nResolve disputed allocation"];
+Hub -> AllocationReview;
+ClosureForm [label="ClosureForm\nReason\nCancel\nConfirm closure"];
+Hub -> ClosureForm;
+Feedback [label="Feedback\n\nBack to allocation review\nBack to dashboard\nRefresh proposals\nRegenerate proposals\nReturn to queue\nReturn to sign in"];
+Hub -> Feedback;
+CancellationForm [label="CancellationForm\nReason\nCancel\nConfirm cancellation"];
+Hub -> CancellationForm;
+ResolutionForm [label="ResolutionForm\nEvidence / reason\nResolution\nCancel\nRecord resolution"];
+Hub -> ResolutionForm;
+}

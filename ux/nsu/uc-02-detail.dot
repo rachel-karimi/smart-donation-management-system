@@ -1,0 +1,13 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-02 | Submit donation - detail"];
+node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
+edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+S03 [label="S03 Donor dashboard\nRoleDashboard\nNew donation\nMy donation\nMy allocation"];
+S07 [label="S07 Submit donation\nDonationForm\nCategory\nUnit\nQuantity\nRegion\nCampaign\nExpiry (optional)\nSubmit for review\nCancel"];
+S09 [label="S09 Submission detail\nSubmissionDetail\nBack to dashboard"];
+S38 [label="S38 Submission needs correction\nCorrectionDetail\nCorrect and resubmit\nBack to dashboard"];
+S03 -> S07 [label="continue"];
+S07 -> S09 [label="continue"];
+S09 -> S38 [label="returned by admin"];
+S38 -> S07 [label="correct/resubmit"];
+}

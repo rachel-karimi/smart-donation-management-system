@@ -1,0 +1,39 @@
+@startuml
+title UC-13 - Read notifications (detail)
+skinparam shadowing false
+left to right direction
+class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
+  content : RoleDashboard
+  Review queue()
+  Match proposals()
+  Allocation review()
+  Campaign closure()
+}
+class "S23 Notifications" as S23 <<NavigationUnit>> {
+  content : NotificationList
+  Mark demo notification read()
+  Back to dashboard()
+}
+class "S03 Donor dashboard" as S03 <<NavigationUnit>> {
+  content : RoleDashboard
+  New donation()
+  My donation()
+  My allocation()
+}
+class "S04 Recipient dashboard" as S04 <<NavigationUnit>> {
+  content : RoleDashboard
+  New request()
+  My request()
+  My allocation()
+}
+class "S05 Organization dashboard" as S05 <<NavigationUnit>> {
+  content : RoleDashboard
+  New campaign()
+  Campaign summary()
+}
+S06 --> S23 : continue
+S03 --> S23 : own notifications
+S04 --> S23 : own notifications
+S05 --> S23 : own notifications
+S23 --> S23 : mark read
+@enduml

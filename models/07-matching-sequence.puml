@@ -1,0 +1,19 @@
+@startuml
+title Matching Sequence
+skinparam shadowing false
+actor Administrator as Admin
+boundary "Admin UI" as UI
+control MatchingService as MS
+participant "Read repositories" as Repo
+database PostgreSQL as DB
+Admin -> UI : Request proposals
+UI -> MS : propose(actor, now)
+MS -> MS : authorize ADMIN
+MS -> Repo : readApprovedEligibleWithBalances(now)
+Repo -> DB : consistent read snapshot
+DB --> Repo : approved items and quantities
+Repo --> MS : snapshot
+MS -> MS : filter, sort, compute temporary balances
+MS --> UI : candidate list
+UI --> Admin : display proposals (not reserved)
+@enduml

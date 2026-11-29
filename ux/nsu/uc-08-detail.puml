@@ -1,0 +1,43 @@
+@startuml
+title UC-08 - Confirm receipt (detail)
+skinparam shadowing false
+left to right direction
+class "S04 Recipient dashboard" as S04 <<NavigationUnit>> {
+  content : RoleDashboard
+  New request()
+  My request()
+  My allocation()
+}
+class "S16 Allocation — recipient" as S16 <<NavigationUnit>> {
+  content : AllocationCard
+  Confirm receipt()
+  Report discrepancy()
+  Back to dashboard()
+}
+class "S17 Confirm full receipt" as S17 <<NavigationUnit>> {
+  content : ReceiptForm
+  Confirmation
+  Confirm receipt()
+  Cancel()
+}
+class "S28 Receipt confirmed" as S28 <<NavigationUnit>> {
+  content : Feedback
+  Back to dashboard()
+}
+class "S27 Report discrepancy" as S27 <<NavigationUnit>> {
+  content : DisputeForm
+  Reason
+  Submit dispute()
+  Cancel()
+}
+class "S33 Dispute submitted" as S33 <<NavigationUnit>> {
+  content : Feedback
+  Back to dashboard()
+}
+S04 --> S16 : continue
+S16 --> S17 : continue
+S17 --> S28 : continue
+S16 --> S27 : discrepancy
+S27 --> S33 : submit dispute
+S17 --> S16 : cancel
+@enduml

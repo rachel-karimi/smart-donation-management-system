@@ -1,0 +1,26 @@
+@startuml
+title UC-05 - Propose match (detail)
+skinparam shadowing false
+left to right direction
+class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
+  content : RoleDashboard
+  Review queue()
+  Match proposals()
+  Allocation review()
+  Campaign closure()
+}
+class "S12 Match proposals" as S12 <<NavigationUnit>> {
+  content : MatchProposalCard
+  Review reservation()
+  Regenerate proposals()
+  Back to dashboard()
+}
+class "S40 No compatible proposals" as S40 <<NavigationUnit>> {
+  content : Feedback
+  Refresh proposals()
+  Back to dashboard()
+}
+S06 --> S12 : continue
+S12 --> S40 : no match
+S40 --> S12 : refresh
+@enduml

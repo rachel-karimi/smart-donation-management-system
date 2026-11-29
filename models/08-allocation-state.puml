@@ -1,0 +1,15 @@
+@startuml
+title Allocation State
+skinparam shadowing false
+[*] --> RESERVED : reserve / atomic checks
+RESERVED --> DISPATCHED : owner donor dispatches
+RESERVED --> CANCELLED : admin cancels
+DISPATCHED --> DELIVERED : owner recipient confirms
+DISPATCHED --> DISPUTED : owner recipient disputes
+DISPUTED --> DELIVERED : admin verifies receipt
+DISPUTED --> CANCELLED : admin verifies return/no delivery
+DELIVERED --> [*]
+CANCELLED --> [*]
+note right of DISPUTED : Quantity remains reserved
+note right of CANCELLED : Quantity released
+@enduml

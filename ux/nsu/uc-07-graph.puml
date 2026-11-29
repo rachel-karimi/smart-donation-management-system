@@ -1,0 +1,14 @@
+@startuml
+title UC-07 - Dispatch donation (graph)
+skinparam shadowing false
+left to right direction
+state "S03 Donor dashboard" as S03
+state "S14 Allocation — donor" as S14
+state "S15 Record dispatch" as S15
+state "S26 Dispatch recorded" as S26
+[*] --> S03
+S03 --> S14 : continue
+S14 --> S15 : continue
+S15 --> S26 : continue
+S15 --> S14 : cancel / invalid state
+@enduml

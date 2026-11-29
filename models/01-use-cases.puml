@@ -1,0 +1,46 @@
+@startuml
+title Use Cases
+skinparam shadowing false
+left to right direction
+actor Donor as D
+actor Recipient as R
+actor Organization as O
+actor Administrator as A
+rectangle "Smart Donation Management System" {
+usecase "UC-01 Account management" as U1
+usecase "UC-02 Submit donation" as U2
+usecase "UC-03 Submit request" as U3
+usecase "UC-04 Review submission" as U4
+usecase "UC-05 Propose matches" as U5
+usecase "UC-06 Reserve allocation" as U6
+usecase "UC-07 Dispatch donation" as U7
+usecase "UC-08 Confirm receipt / dispute" as U8
+usecase "UC-09 Resolve / cancel allocation" as U9
+usecase "UC-10 Manage campaign" as U10
+usecase "UC-11 View reports / history" as U11
+usecase "UC-12 Close campaign" as U12
+usecase "UC-13 Read notifications" as U13
+}
+D -- U1
+D -- U2
+D -- U7
+D -- U11
+D -- U13
+R -- U1
+R -- U3
+R -- U8
+R -- U11
+R -- U13
+O -- U1
+O -- U10
+O -- U11
+O -- U13
+A -- U1
+A -- U4
+A -- U5
+A -- U6
+A -- U9
+A -- U11
+A -- U12
+A -- U13
+@enduml

@@ -1,0 +1,56 @@
+@startuml
+title Components
+skinparam shadowing false
+left to right direction
+component "Web UI" as UI
+component "Identity & Access" as ID
+component "Donation" as D
+component "Request" as R
+component "Campaign" as C
+component "Allocation / Matching" as M
+component "Review" as V
+component "Reporting" as P
+component "Audit" as A
+component "Notification / Outbox" as N
+component "Persistence / Unit of Work" as U
+database PostgreSQL as DB
+UI --> ID
+UI --> D
+UI --> R
+UI --> C
+UI --> V
+UI --> M
+UI --> P
+UI --> N : inbox
+D ..> ID
+R ..> ID
+C ..> ID
+M ..> ID
+V ..> ID
+P ..> ID
+N ..> ID : inbox authorization
+D ..> C : validate scope
+R ..> C : validate scope
+M ..> D : eligibility
+M ..> R : eligibility
+V ..> D
+V ..> R
+V ..> C
+M ..> A
+M ..> N
+V ..> A
+V ..> N
+D ..> A
+R ..> A
+C ..> A
+C ..> N
+D ..> U
+R ..> U
+C ..> U
+M ..> U
+P ..> U
+A ..> U
+N ..> U
+ID ..> U
+U --> DB
+@enduml

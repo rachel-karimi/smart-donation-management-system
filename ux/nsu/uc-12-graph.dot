@@ -1,0 +1,12 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-12 | Close campaign - graph"];
+node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
+edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+S06 [label="S06 Admin dashboard"];
+S21 [label="S21 Close campaign"];
+S32 [label="S32 Campaign closed"];
+start [shape=point,label=""]; start -> S06;
+S06 -> S21 [label="continue"];
+S21 -> S32 [label="continue"];
+S21 -> S06 [label="cancel"];
+}

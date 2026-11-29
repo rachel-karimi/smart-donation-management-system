@@ -1,0 +1,28 @@
+@startuml
+title Submission Activity
+skinparam shadowing false
+start
+:Authenticate and authorize role;
+if (Allowed?) then (yes)
+  :Enter donation or request details;
+  :Validate quantity, category, unit, region and campaign;
+  while (Invalid input?) is (yes)
+    :Show field errors and correct input;
+    :Revalidate;
+  endwhile (no)
+  :Save PENDING_REVIEW;
+  :Admin reviews submission;
+  if (Decision?) then (approve)
+    :Verify priority if request;
+    :Set APPROVED and approvedAt;
+  elseif (Return for correction?) then (return)
+    :Set RETURNED;
+  else (reject)
+    :Set REJECTED;
+  endif
+  :Record decision and queue notification atomically;
+else (no)
+  :Reject access;
+endif
+stop
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+title Matching Activity
+skinparam shadowing false
+start
+:Authorize administrator;
+:Read consistent snapshot of approved items and balances;
+:Filter expired or exhausted donations and exhausted requests;
+:Sort requests by priority DESC, approval time ASC, ID ASC;
+while (More eligible requests?) is (yes)
+  :Select next request;
+  :Filter by category, unit, region and campaign scope;
+  :Sort donors by expiry ASC (null last), approval time and ID;
+  while (Candidate remains and request balance > 0?) is (yes)
+    :Select next donation;
+    :q = min(local donation balance, local request balance);
+    if (q > 0?) then (yes)
+      :Emit candidate and decrement local balances;
+    endif
+  endwhile (no)
+endwhile (no)
+:Return proposals without database writes;
+stop
+@enduml

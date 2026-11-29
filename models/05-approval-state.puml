@@ -1,0 +1,12 @@
+@startuml
+title Approval State
+skinparam shadowing false
+[*] --> PENDING_REVIEW : submit
+PENDING_REVIEW --> RETURNED : admin returns
+RETURNED --> PENDING_REVIEW : owner corrects/resubmits
+PENDING_REVIEW --> REJECTED : admin rejects
+PENDING_REVIEW --> APPROVED : admin approves
+note right of APPROVED : Material fields immutable
+Eligible subject to matching rules
+note right of REJECTED : Excluded from matching
+@enduml

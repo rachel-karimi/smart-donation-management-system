@@ -1,0 +1,34 @@
+@startuml
+title UC-04 - Review submission (detail)
+skinparam shadowing false
+left to right direction
+class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
+  content : RoleDashboard
+  Review queue()
+  Match proposals()
+  Allocation review()
+  Campaign closure()
+}
+class "S10 Review queue" as S10 <<NavigationUnit>> {
+  content : ReviewQueue
+  Open review()
+  Back to dashboard()
+}
+class "S11 Review submission" as S11 <<NavigationUnit>> {
+  content : ReviewCard
+  Verified priority (request only)
+  Decision
+  Reason
+  Record decision()
+  Back to queue()
+}
+class "S25 Review recorded" as S25 <<NavigationUnit>> {
+  content : Feedback
+  Return to queue()
+}
+S06 --> S10 : continue
+S10 --> S11 : continue
+S11 --> S25 : continue
+S25 --> S10 : continue
+S11 --> S10 : cancel
+@enduml

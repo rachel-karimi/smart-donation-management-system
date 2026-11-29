@@ -1,0 +1,67 @@
+@startuml
+title Design Classes
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+interface DonationRepository {
+ +lockById(id): Donation
+ +findApprovedEligible(now): List
+}
+interface RequestRepository {
+ +lockById(id): AidRequest
+ +findApprovedEligible(): List
+}
+interface AllocationRepository {
+ +findByCommandId(id): Allocation
+ +sumByStatus(entityId, statuses): Integer
+ +save(allocation): Allocation
+}
+interface UnitOfWork {
+ +begin()
+ +commit()
+ +rollback()
+}
+interface AuditPort {
+ +record(actor, action, entity, reason)
+}
+interface OutboxPort {
+ +enqueue(event)
+}
+class MatchingService {
+ +propose(actor, now): List
+}
+class AllocationService {
+ +reserve(actor, commandId, proposal): Allocation
+ +dispatch(actor, id, reference)
+ +confirm(actor, id)
+ +dispute(actor, id, reason)
+ +resolve(actor, id, outcome, reason)
+ +cancel(actor, id, reason)
+}
+class ReviewService {
+ +decide(actor, entity, decision, reason)
+}
+class AuthorizationPolicy {
+ +requireRole(actor, role)
+ +requireOwner(actor, entity)
+}
+class ReportService {
+ +query(actor, filters): Report
+}
+MatchingService ..> DonationRepository
+MatchingService ..> RequestRepository
+MatchingService ..> AllocationRepository
+MatchingService ..> AuthorizationPolicy
+AllocationService ..> DonationRepository
+AllocationService ..> RequestRepository
+AllocationService ..> AllocationRepository
+AllocationService ..> UnitOfWork
+AllocationService ..> AuthorizationPolicy
+AllocationService ..> AuditPort
+AllocationService ..> OutboxPort
+ReviewService ..> AuthorizationPolicy
+ReviewService ..> UnitOfWork
+ReviewService ..> AuditPort
+ReviewService ..> OutboxPort
+ReportService ..> AuthorizationPolicy
+ReportService ..> AllocationRepository
+@enduml
