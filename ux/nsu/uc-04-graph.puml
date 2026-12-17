@@ -1,5 +1,5 @@
 @startuml
-title UC-04 - Review submission (graph)
+title UC-04 - Review submission / verify organization (graph)
 skinparam shadowing false
 left to right direction
 state "S06 Admin dashboard" as S06
@@ -7,9 +7,11 @@ state "S10 Review queue" as S10
 state "S11 Review submission" as S11
 state "S25 Review recorded" as S25
 [*] --> S06
-S06 --> S10 : continue
-S10 --> S11 : continue
-S11 --> S25 : continue
-S25 --> S10 : continue
+S06 --> S10 : review queue
+S10 --> S11 : open pending record / org
+S11 --> S11 : invalid decision / missing reason
+S11 --> S25 : decision committed; org approve/reject only
+S25 --> S10 : return to queue
 S11 --> S10 : cancel
+S10 --> S06 : back
 @enduml

@@ -1,18 +1,19 @@
 digraph G {
-graph [rankdir=LR,bgcolor="white",pad=0.3,labelloc=t,label="Content objects | account-shared",fontname="DejaVu Sans"];
-node [shape=box,style="rounded,filled",fillcolor="#eef6f4",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
-edge [color="#56717a",style=dashed];
-Hub [label="Workspace / navigation"];
-AccountForm [label="AccountForm\nEmail\nPassword\nCreate account\nSign in (demo)"];
-Hub -> AccountForm;
-RegistrationForm [label="RegistrationForm\nEmail\nPassword\nRegion\nRole\nBack to sign in\nSubmit registration"];
-Hub -> RegistrationForm;
-ReportView [label="ReportView\nCategory\nUnit\nBack to dashboard"];
-Hub -> ReportView;
-NotificationList [label="NotificationList\n\nBack to dashboard\nMark demo notification read"];
-Hub -> NotificationList;
-Feedback [label="Feedback\n\nBack to allocation review\nBack to dashboard\nRefresh proposals\nRegenerate proposals\nReturn to queue\nReturn to sign in"];
-Hub -> Feedback;
-ProfileForm [label="ProfileForm\nEmail\nRegion\nCancel\nSave profile"];
-Hub -> ProfileForm;
+graph [rankdir=LR,bgcolor="white",pad=0.3,labelloc=t,label="Content objects | account-shared"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",fontname="DejaVu Sans"];
+Hub [label="account-shared workspace"];
+S01 [label="S01 Sign in\nAccountForm\nEmail\nPassword\nSign in (authenticated role)\nCreate account"];
+Hub -> S01;
+S02 [label="S02 Create account\nRegistrationForm\nEmail\nPassword\nRole\nRegion\nSubmit registration\nBack to sign in"];
+Hub -> S02;
+S24 [label="S24 Registration submitted\nFeedback\nReturn to sign in"];
+Hub -> S24;
+S36 [label="S36 Edit profile\nProfileForm\nEmail\nRegion\nSave profile\nCancel"];
+Hub -> S36;
+S37 [label="S37 Profile saved\nFeedback\nBack to dashboard"];
+Hub -> S37;
+S22 [label="S22 Reports & history\nReportView\nreserved\ndelivered\ncancelled\nscope\nCategory\nUnit\nBack to dashboard"];
+Hub -> S22;
+S23 [label="S23 Notifications\nNotificationList\nnotificationId\nmessage\noccurredAt\nreadAt\nMark own notification read\nBack to dashboard"];
+Hub -> S23;
 }

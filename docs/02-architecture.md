@@ -1,46 +1,35 @@
-# 02 — Domain and architecture
-
-## Architectural decision
-Use a modular monolith with a web client, a single application deployment and a PostgreSQL database. Modules own business rules and interact via explicit service interfaces. This simplifies atomic allocation and avoids unnecessary distributed coordination. An outbox worker may run in the same deployment or a separate process from the same codebase. External payment/identity/SMS services remain extension points, not implemented integrations.
+# 02 — Domain and architecture (diagram revision)
+Use a modular monolith with web client, HTTP API, application services and PostgreSQL. All mutation services share a transaction; a worker from the same codebase handles an in-app notification outbox. No payment, SMS or government identity gateway is implemented.
 
 | Module | Responsibility | Owned data |
 |---|---|---|
-| Identity & Access | Authentication, role, ownership, organization verification | User |
-| Donation | Submission and review | Donation |
-| Request | Submission and review, verified priority | AidRequest |
-| Campaign | Campaign review, scope and closure | Campaign |
-| Allocation | Candidate matching, reservation and delivery lifecycle | Allocation |
-| Notification | Outbox delivery and read status | OutboxEvent, Notification |
-| Reporting | Read-only authorized projections | None (derived) |
-| Audit | Append-only change records | AuditEvent |
+| Identity & Access | Authentication, role/ownership policies, organization verification | User |
+| Donation | Submit, correct and review offer | Donation |
+| Request | Submit/correct need; admin-verified priority | AidRequest |
+| Campaign | Submit/correct, review, scope, close | Campaign |
+| Review orchestration | Coordinate admin decisions; use owning module | No independent data |
+| Allocation | Propose, reserve, dispatch, dispute and settle | Allocation |
+| Notification | Outbox, inbox and mark read | OutboxEvent, Notification |
+| Reporting | Role-scoped read projections | None |
+| Audit | Append-only domain change records | AuditEvent |
 
-## Domain model and persistence
-See models/02-domain.puml and 03-erd.puml. Relationships: each donation has one donor and optional campaign; each request has one recipient and optional campaign; one allocation links exactly one donation and one request; both may have multiple allocations. Campaign has one organization. Role is represented as a field, not subclasses with duplicated identifiers. Each reviewed record has approval state; quantities are derived from allocation statuses, not independent writable counters.
+## Domain and persistence
+See models 02, 03, 05, 08, 13 and 19. PostgreSQL ERD identifiers and field nullability are the persistence reference.
 
-| Entity | Key fields / constraints |
+| Entity | Important fields and constraints |
 |---|---|
-| User | id PK; email unique; password_hash; role; account_status; region |
-| Campaign | id PK; organization_id FK; title; category; unit; target_quantity > 0; approval_status; lifecycle; start_at; end_at; start < end |
-| Donation | id PK; donor_id FK; campaign_id nullable FK; category; unit; quantity > 0; region; expires_at nullable; approval_status; approved_at nullable |
-| AidRequest | id PK; recipient_id FK; campaign_id nullable FK; category; unit; quantity > 0; region; verified_priority 1..5 when approved; approved_at nullable; approval_status; evidence_ref nullable |
-| Allocation | id PK; donation_id FK; request_id FK; quantity > 0; status; command_id unique; reserved_at; dispatched_at nullable; delivered_at nullable; dispatch_ref nullable |
-| Notification | id PK; user_id FK; event_id FK; message; read_at nullable; UNIQUE(user_id,event_id) |
-| OutboxEvent | id PK; event_type; entity_id; payload; occurred_at; processed_at nullable; attempts >= 0 |
-| AuditEvent | id PK; actor_id FK; entity_type; entity_id; action; reason nullable; occurred_at |
+| User | UUID, unique normalized email, password_hash, role, account_status, region. Only organizations enter PENDING_VERIFICATION or REJECTED; admin provisioned. |
+| Campaign | organization_id, title, description, category, unit, positive target_quantity, status, start_at < end_at. Single status PENDING_REVIEW/RETURNED/REJECTED/ACTIVE/CLOSED; no independent approval/lifecycle fields. |
+| Donation | donor_id, nullable campaign_id, category/unit/region, positive quantity, nullable expires_at, approval_status, approved_at present iff APPROVED. |
+| AidRequest | recipient_id, nullable campaign_id, category/unit/region, positive quantity, priority_evidence, optional restricted evidence_ref, verified_priority 1–5 and approved_at iff APPROVED. |
+| Allocation | donation_id, request_id, reserved_by (admin), unique command_id, positive quantity, status, reserved_at, nullable dispatched_at/reported_dispatch_date/dispatch_ref/delivered_at. Parent IDs and quantity immutable. |
+| AuditEvent | actor_id, entity_type + entity_id, action, reason, optional evidence_ref, occurred_at. Polymorphic references validated in application; no single-table FK. |
+| OutboxEvent | event_type, entity_type + entity_id, payload (recipient IDs + non-sensitive message data), occurred_at, processed_at nullable, attempts >= 0. |
+| Notification | user_id, event_id, message, read_at nullable; UNIQUE(user_id,event_id). |
 
-All referenced users must have the appropriate role; service validation enforces cross-row category, region, scope and quantity constraints. Lock order is donation row then request row; all allocation transitions use that order. Campaign-scoped submission locks campaign row during active check; closure locks same campaign row. Campaign date interval is checked during new pledge/request submission; existing allocations may complete after closure. Database schema is conceptual/logical design, not executed DDL.
+Quantities are BIGINT integer base units with checked arithmetic; timestamps are timestamptz, generated server-side in UTC, except user-reported dispatch date (date). No writable reserved/delivered counters. Held = RESERVED + DISPATCHED + DISPUTED. Outstanding = quantity − held − delivered. Index allocation parent/status, and candidate query fields (approval status, scope/category/unit/region and ordering timestamps); tune with actual query plans. Use an unprocessed outbox index. DB checks enforce local invariants; service transactions enforce cross-row invariants, roles and ownership.
 
-## CRC (selected)
-| Class | Responsibilities | Collaborators |
-|---|---|---|
-| Donation | Keep validated offer and review status | User, Campaign, Allocation |
-| AidRequest | Keep need, review and verified priority | User, Campaign, Allocation |
-| Campaign | Own scope and lifecycle | User, Donation, AidRequest |
-| Allocation | Own reservation and delivery transitions | Donation, AidRequest |
-| MatchingService | Produce deterministic read-only candidates | DonationRepository, RequestRepository, AllocationRepository |
-| AllocationService | Enforce transactional allocation and state changes | repositories, policy, audit, outbox |
-| ReviewService | Review submissions and record decisions | Identity, repositories, audit, outbox |
-| NotificationWorker | Deliver queued events idempotently | OutboxRepository, NotificationRepository |
+All allocation mutations lock donation -> request -> allocation (when an allocation exists). Reservation at READ COMMITTED reads aggregates after locking; one allocation per command ID, checked against original admin and payload. Campaign-scoped submission/resubmission locks the selected campaign before checking state, interval and category/unit; for correction also lock the existing returned record. Closure locks that same campaign row. Approval locks the reviewed record; new-scope checks happen at submission/resubmission, not matching. Previously submitted valid items can be approved after campaign closure. Existing approved pairs can still reserve and settle when eligible. User/account verification and all review decisions are atomic with audit/outbox. Evidence storage is private; raw evidence, passwords and sensitive reasons must not enter notifications/reports.
 
 ## Deployment
-Target topology: browser -> HTTPS web/application server -> private PostgreSQL. Worker consumes the database outbox. Restricted evidence storage is accessed by application after authorization. Backup and restore are operational requirements; no actual deployment is claimed.
+Browser -> HTTPS API/application host -> private PostgreSQL (TLS). Worker uses same DB. Private evidence storage is accessed through authorized app operations. Back up database and evidence; planned restore and availability targets remain as in SRS. This is a proposed topology, not a deployed system.

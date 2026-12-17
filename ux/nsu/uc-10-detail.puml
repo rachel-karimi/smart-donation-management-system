@@ -6,6 +6,9 @@ class "S05 Organization dashboard" as S05 <<NavigationUnit>> {
   content : RoleDashboard
   New campaign()
   Campaign summary()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
 }
 class "S19 Create campaign" as S19 <<NavigationUnit>> {
   content : CampaignForm
@@ -26,15 +29,21 @@ class "S31 Campaign submitted" as S31 <<NavigationUnit>> {
 class "S20 Campaign summary" as S20 <<NavigationUnit>> {
   content : CampaignSummary
   Back to dashboard()
+  View correction reason (RETURNED)()
 }
 class "S38 Submission needs correction" as S38 <<NavigationUnit>> {
   content : CorrectionDetail
   Correct and resubmit()
   Back to dashboard()
 }
-S05 --> S19 : continue
-S19 --> S31 : continue
-S31 --> S20 : continue
-S31 --> S38 : returned by admin
-S38 --> S19 : correct/resubmit
+S05 --> S19 : verified org / new campaign
+S19 --> S19 : invalid fields
+S19 --> S31 : submitted or corrected
+S19 --> S05 : cancel
+S31 --> S05 : back
+S05 --> S20 : own campaign summary
+S20 --> S38 : RETURNED / own campaign
+S38 --> S19 : correct same campaign ID
+S38 --> S05 : back
+S20 --> S05 : back
 @enduml

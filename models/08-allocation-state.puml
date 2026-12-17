@@ -1,15 +1,17 @@
 @startuml
-title Allocation State
+title Allocation lifecycle
 skinparam shadowing false
-[*] --> RESERVED : reserve / atomic checks
-RESERVED --> DISPATCHED : owner donor dispatches
-RESERVED --> CANCELLED : admin cancels
-DISPATCHED --> DELIVERED : owner recipient confirms
-DISPATCHED --> DISPUTED : owner recipient disputes
-DISPUTED --> DELIVERED : admin verifies receipt
-DISPUTED --> CANCELLED : admin verifies return/no delivery
+[*] --> RESERVED : admin reserve [valid pair + sufficient balances]
+RESERVED --> DISPATCHED : owning donor [not expired; valid reference/date]
+RESERVED --> CANCELLED : admin [reason]
+DISPATCHED --> DELIVERED : owning recipient [full receipt]
+DISPATCHED --> DISPUTED : owning recipient [reason]
+DISPUTED --> DELIVERED : admin [verified full receipt + evidence]
+DISPUTED --> CANCELLED : admin [verified return/no delivery + evidence]
 DELIVERED --> [*]
 CANCELLED --> [*]
-note right of DISPUTED : Quantity remains reserved
-note right of CANCELLED : Quantity released
+note right of RESERVED : Held quantity; expiry blocks future dispatch, not reservation itself.
+note right of DISPUTED : Held quantity; no partial settlement.
+note right of CANCELLED : Releases held quantity; cannot be reopened.
+note bottom of DELIVERED : Full allocated quantity counted once; deliveredAt set by server.
 @enduml

@@ -1,63 +1,117 @@
 @startuml
-title Domain
+title Domain model — AidLink
 skinparam shadowing false
 hide methods
-class User { 
+class User {
  id: UUID
+ email: String
  role: Role
  accountStatus: AccountStatus
+ region: String
+}
+enum Role {
+ DONOR
+ RECIPIENT
+ ORGANIZATION
+ ADMIN
+}
+enum AccountStatus {
+ PENDING_VERIFICATION
+ ACTIVE
+ REJECTED
+}
+enum ApprovalStatus {
+ PENDING_REVIEW
+ RETURNED
+ REJECTED
+ APPROVED
+}
+enum CampaignStatus {
+ PENDING_REVIEW
+ RETURNED
+ REJECTED
+ ACTIVE
+ CLOSED
+}
+enum AllocationStatus {
+ RESERVED
+ DISPATCHED
+ DISPUTED
+ DELIVERED
+ CANCELLED
 }
 class Donation {
  id: UUID
  category: String
  unit: String
- quantity: Integer
+ quantity: Long
  region: String
- expiresAt: Instant
+ expiresAt: Instant [0..1]
  approvalStatus: ApprovalStatus
+ approvedAt: Instant [0..1]
 }
 class AidRequest {
  id: UUID
  category: String
  unit: String
- quantity: Integer
+ quantity: Long
  region: String
- verifiedPriority: Integer
+ priorityEvidence: String
+ evidenceRef: String [0..1]
+ verifiedPriority: Integer [0..1]
  approvalStatus: ApprovalStatus
+ approvedAt: Instant [0..1]
 }
 class Campaign {
  id: UUID
  title: String
+ description: String
  category: String
  unit: String
- targetQuantity: Integer
- approvalStatus: ApprovalStatus
- lifecycle: CampaignLifecycle
+ targetQuantity: Long
+ status: CampaignStatus
+ startAt: Instant
+ endAt: Instant
 }
 class Allocation {
  id: UUID
- quantity: Integer
+ quantity: Long
  status: AllocationStatus
  commandId: UUID
+ reservedAt: Instant
+ dispatchedAt: Instant [0..1]
+ reportedDispatchDate: Date [0..1]
+ deliveredAt: Instant [0..1]
+ dispatchRef: String [0..1]
 }
 class Notification {
  id: UUID
  message: String
- readAt: Instant
+ readAt: Instant [0..1]
 }
 class AuditEvent {
  id: UUID
+ entityType: String
+ entityId: UUID
  action: String
+ reason: String [0..1]
+ evidenceRef: String [0..1]
  occurredAt: Instant
 }
 class OutboxEvent {
  id: UUID
  eventType: String
- processedAt: Instant
+ entityType: String
+ entityId: UUID
+ payload: JSON
+ occurredAt: Instant
+ processedAt: Instant [0..1]
+ attempts: Integer
 }
 User "1" -- "0..*" Donation : donor
 User "1" -- "0..*" AidRequest : recipient
 User "1" -- "0..*" Campaign : organization
+User "1" -- "0..*" Allocation : reserving admin
 Campaign "0..1" -- "0..*" Donation
 Campaign "0..1" -- "0..*" AidRequest
 Donation "1" -- "0..*" Allocation
@@ -65,8 +119,16 @@ AidRequest "1" -- "0..*" Allocation
 User "1" -- "0..*" Notification
 User "1" -- "0..*" AuditEvent : actor
 OutboxEvent "1" -- "0..*" Notification
+User ..> Role
+User ..> AccountStatus
+Donation ..> ApprovalStatus
+AidRequest ..> ApprovalStatus
+Campaign ..> CampaignStatus
+Allocation ..> AllocationStatus
 note bottom of Allocation
-  Quantity must be positive.
-  Remaining = total - reserved - delivered.
+  Outstanding = total - held - delivered
+  Held = RESERVED + DISPATCHED + DISPUTED
+  Quantities in integer base units, never negative.
+  Audit records dispute / resolution reasons and evidence.
 end note
 @enduml

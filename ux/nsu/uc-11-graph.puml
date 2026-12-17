@@ -2,14 +2,24 @@
 title UC-11 - Reports and history (graph)
 skinparam shadowing false
 left to right direction
-state "S06 Admin dashboard" as S06
-state "S22 Reports & history" as S22
 state "S03 Donor dashboard" as S03
+state "S22 Reports & history" as S22
 state "S04 Recipient dashboard" as S04
 state "S05 Organization dashboard" as S05
-[*] --> S06
-S06 --> S22 : continue
+state "S06 Admin dashboard" as S06
+state Entry <<choice>>
+[*] --> Entry
+Entry --> S03 : authenticated role
+Entry --> S04 : authenticated role
+Entry --> S05 : authenticated role
+Entry --> S06 : authenticated role
 S03 --> S22 : own history
 S04 --> S22 : own history
-S05 --> S22 : own campaign summary
+S05 --> S22 : own campaign aggregates
+S06 --> S22 : aggregate operations
+S22 --> S03 : back / same role
+S22 --> S04 : back / same role
+S22 --> S05 : back / same role
+S22 --> S06 : back / same role
+S22 --> S22 : change filters / paginate
 @enduml

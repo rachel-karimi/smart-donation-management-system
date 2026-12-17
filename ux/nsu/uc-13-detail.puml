@@ -2,38 +2,64 @@
 title UC-13 - Read notifications (detail)
 skinparam shadowing false
 left to right direction
-class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
-  content : RoleDashboard
-  Review queue()
-  Match proposals()
-  Allocation review()
-  Campaign closure()
-}
-class "S23 Notifications" as S23 <<NavigationUnit>> {
-  content : NotificationList
-  Mark demo notification read()
-  Back to dashboard()
-}
 class "S03 Donor dashboard" as S03 <<NavigationUnit>> {
   content : RoleDashboard
   New donation()
   My donation()
   My allocation()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
+}
+class "S23 Notifications" as S23 <<NavigationUnit>> {
+  content : NotificationList
+  Mark own notification read()
+  Back to dashboard()
 }
 class "S04 Recipient dashboard" as S04 <<NavigationUnit>> {
   content : RoleDashboard
   New request()
   My request()
   My allocation()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
 }
 class "S05 Organization dashboard" as S05 <<NavigationUnit>> {
   content : RoleDashboard
   New campaign()
   Campaign summary()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
 }
-S06 --> S23 : continue
-S03 --> S23 : own notifications
-S04 --> S23 : own notifications
-S05 --> S23 : own notifications
-S23 --> S23 : mark read
+class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
+  content : RoleDashboard
+  Review queue()
+  Match proposals()
+  Allocation review()
+  Campaign closure()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
+}
+class "Limited organization workspace (planned)" as LORG <<NavigationUnit>> {
+  content : VerificationStatus
+  Edit profile()
+  Notifications()
+  Sign out()
+  Edit own profile()
+  Read own notifications()
+}
+S03 --> S23 : own inbox
+S04 --> S23 : own inbox
+S05 --> S23 : own inbox
+S06 --> S23 : own inbox
+LORG --> S23 : own inbox
+S23 --> S03 : back / same role
+S23 --> S04 : back / same role
+S23 --> S05 : back / same role
+S23 --> S06 : back / same role
+S23 --> LORG : back / same role
+S23 --> S23 : mark own notification read / refresh
 @enduml

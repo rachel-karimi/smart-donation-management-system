@@ -1,19 +1,25 @@
 digraph G {
-graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-09 | Resolve or cancel allocation - graph"];
-node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
-edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+graph [rankdir=LR,bgcolor="white",pad=0.25,labelloc=t,label="UC-09 | Resolve or cancel allocation (graph)"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",fontname="DejaVu Sans"];
+edge [fontname="DejaVu Sans",fontsize=10];
 S06 [label="S06 Admin dashboard"];
 S18 [label="S18 Allocation review"];
 S29 [label="S29 Cancel reservation"];
 S34 [label="S34 Reservation cancelled"];
 S30 [label="S30 Resolve dispute"];
 S35 [label="S35 Resolution recorded"];
-start [shape=point,label=""]; start -> S06;
-S06 -> S18 [label="continue"];
-S18 -> S29 [label="continue"];
-S29 -> S34 [label="continue"];
-S18 -> S30 [label="disputed allocation"];
-S30 -> S35 [label="verified resolution"];
-S29 -> S18 [label="cancel"];
-S30 -> S18 [label="cancel"];
+start [shape=point,label=""];
+start -> S06;
+S06 -> S18 [label="review allocation"];
+S18 -> S29 [label="RESERVED"];
+S29 -> S29 [label="missing reason"];
+S29 -> S34 [label="CANCELLED committed"];
+S18 -> S30 [label="DISPUTED"];
+S30 -> S30 [label="missing evidence/reason"];
+S30 -> S35 [label="verified resolution committed"];
+S29 -> S18 [label="cancel / conflict"];
+S30 -> S18 [label="cancel / conflict"];
+S18 -> S06 [label="back"];
+S34 -> S06 [label="back"];
+S35 -> S18 [label="back"];
 }

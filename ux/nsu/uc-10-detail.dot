@@ -1,15 +1,20 @@
 digraph G {
-graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-10 | Manage campaign - detail"];
-node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
-edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
-S05 [label="S05 Organization dashboard\nRoleDashboard\nNew campaign\nCampaign summary"];
+graph [rankdir=LR,bgcolor="white",pad=0.25,labelloc=t,label="UC-10 | Manage campaign (detail)"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",fontname="DejaVu Sans"];
+edge [fontname="DejaVu Sans",fontsize=10];
+S05 [label="S05 Organization dashboard\nRoleDashboard\nNew campaign\nCampaign summary\nEdit own profile\nRead own notifications\nView authorized reports"];
 S19 [label="S19 Create campaign\nCampaignForm\nTitle\nDescription\nCategory\nUnit\nTarget quantity\nStart date\nEnd date\nSubmit for review\nCancel"];
 S31 [label="S31 Campaign submitted\nFeedback\nBack to dashboard"];
-S20 [label="S20 Campaign summary\nCampaignSummary\nBack to dashboard"];
+S20 [label="S20 Campaign summary\nCampaignSummary\nBack to dashboard\nView correction reason (RETURNED)"];
 S38 [label="S38 Submission needs correction\nCorrectionDetail\nCorrect and resubmit\nBack to dashboard"];
-S05 -> S19 [label="continue"];
-S19 -> S31 [label="continue"];
-S31 -> S20 [label="continue"];
-S31 -> S38 [label="returned by admin"];
-S38 -> S19 [label="correct/resubmit"];
+S05 -> S19 [label="verified org / new campaign"];
+S19 -> S19 [label="invalid fields"];
+S19 -> S31 [label="submitted or corrected"];
+S19 -> S05 [label="cancel"];
+S31 -> S05 [label="back"];
+S05 -> S20 [label="own campaign summary"];
+S20 -> S38 [label="RETURNED / own campaign"];
+S38 -> S19 [label="correct same campaign ID"];
+S38 -> S05 [label="back"];
+S20 -> S05 [label="back"];
 }

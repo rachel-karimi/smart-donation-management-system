@@ -2,12 +2,14 @@
 title UC-11 - Reports and history (detail)
 skinparam shadowing false
 left to right direction
-class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
+class "S03 Donor dashboard" as S03 <<NavigationUnit>> {
   content : RoleDashboard
-  Review queue()
-  Match proposals()
-  Allocation review()
-  Campaign closure()
+  New donation()
+  My donation()
+  My allocation()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
 }
 class "S22 Reports & history" as S22 <<NavigationUnit>> {
   content : ReportView
@@ -15,25 +17,40 @@ class "S22 Reports & history" as S22 <<NavigationUnit>> {
   Unit
   Back to dashboard()
 }
-class "S03 Donor dashboard" as S03 <<NavigationUnit>> {
-  content : RoleDashboard
-  New donation()
-  My donation()
-  My allocation()
-}
 class "S04 Recipient dashboard" as S04 <<NavigationUnit>> {
   content : RoleDashboard
   New request()
   My request()
   My allocation()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
 }
 class "S05 Organization dashboard" as S05 <<NavigationUnit>> {
   content : RoleDashboard
   New campaign()
   Campaign summary()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
 }
-S06 --> S22 : continue
+class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
+  content : RoleDashboard
+  Review queue()
+  Match proposals()
+  Allocation review()
+  Campaign closure()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
+}
 S03 --> S22 : own history
 S04 --> S22 : own history
-S05 --> S22 : own campaign summary
+S05 --> S22 : own campaign aggregates
+S06 --> S22 : aggregate operations
+S22 --> S03 : back / same role
+S22 --> S04 : back / same role
+S22 --> S05 : back / same role
+S22 --> S06 : back / same role
+S22 --> S22 : change filters / paginate
 @enduml

@@ -1,15 +1,18 @@
 digraph G {
-graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-04 | Review submission - graph"];
-node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
-edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+graph [rankdir=LR,bgcolor="white",pad=0.25,labelloc=t,label="UC-04 | Review submission / verify organization (graph)"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",fontname="DejaVu Sans"];
+edge [fontname="DejaVu Sans",fontsize=10];
 S06 [label="S06 Admin dashboard"];
 S10 [label="S10 Review queue"];
 S11 [label="S11 Review submission"];
 S25 [label="S25 Review recorded"];
-start [shape=point,label=""]; start -> S06;
-S06 -> S10 [label="continue"];
-S10 -> S11 [label="continue"];
-S11 -> S25 [label="continue"];
-S25 -> S10 [label="continue"];
+start [shape=point,label=""];
+start -> S06;
+S06 -> S10 [label="review queue"];
+S10 -> S11 [label="open pending record / org"];
+S11 -> S11 [label="invalid decision / missing reason"];
+S11 -> S25 [label="decision committed; org approve/reject only"];
+S25 -> S10 [label="return to queue"];
 S11 -> S10 [label="cancel"];
+S10 -> S06 [label="back"];
 }

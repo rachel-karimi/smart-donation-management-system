@@ -6,7 +6,9 @@ state "S06 Admin dashboard" as S06
 state "S21 Close campaign" as S21
 state "S32 Campaign closed" as S32
 [*] --> S06
-S06 --> S21 : continue
-S21 --> S32 : continue
-S21 --> S06 : cancel
+S06 --> S21 : select ACTIVE campaign
+S21 --> S21 : missing reason
+S21 --> S32 : CLOSED committed
+S21 --> S06 : cancel / conflict
+S32 --> S06 : back
 @enduml

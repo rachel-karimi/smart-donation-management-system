@@ -1,15 +1,20 @@
 digraph G {
-graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-06 | Reserve allocation - graph"];
-node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
-edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+graph [rankdir=LR,bgcolor="white",pad=0.25,labelloc=t,label="UC-06 | Reserve allocation (graph)"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",fontname="DejaVu Sans"];
+edge [fontname="DejaVu Sans",fontsize=10];
 S12 [label="S12 Match proposals"];
 S13 [label="S13 Confirm reservation"];
 S18 [label="S18 Allocation review"];
 S39 [label="S39 Reservation conflict"];
-start [shape=point,label=""]; start -> S12;
-S12 -> S13 [label="continue"];
-S13 -> S18 [label="continue"];
-S13 -> S39 [label="stale/conflict"];
-S39 -> S12 [label="refresh"];
+S06 [label="S06 Admin dashboard"];
+start [shape=point,label=""];
+start -> S12;
+S12 -> S13 [label="review candidate"];
+S13 -> S18 [label="reservation committed / same intent replay"];
+S13 -> S39 [label="stale or command conflict"];
+S39 -> S12 [label="regenerate"];
 S13 -> S12 [label="cancel"];
+S12 -> S12 [label="refresh"];
+S12 -> S06 [label="back"];
+S18 -> S06 [label="back"];
 }

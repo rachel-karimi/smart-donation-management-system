@@ -1,19 +1,25 @@
 @startuml
-title Matching Sequence
+title Matching sequence
 skinparam shadowing false
 actor Administrator as Admin
-boundary "Admin UI" as UI
+boundary "Admin UI / API" as UI
 control MatchingService as MS
-participant "Read repositories" as Repo
+participant "MatchingReadRepository" as Repo
 database PostgreSQL as DB
 Admin -> UI : Request proposals
-UI -> MS : propose(actor, now)
-MS -> MS : authorize ADMIN
-MS -> Repo : readApprovedEligibleWithBalances(now)
-Repo -> DB : consistent read snapshot
-DB --> Repo : approved items and quantities
-Repo --> MS : snapshot
-MS -> MS : filter, sort, compute temporary balances
-MS --> UI : candidate list
-UI --> Admin : display proposals (not reserved)
+UI -> MS : propose(actor)
+MS -> MS : require active ADMIN; server now
+alt unauthorized
+ MS --> UI : 403 Forbidden
+else authorized
+ MS -> Repo : readApprovedEligibleWithBalances(now)
+ Repo -> DB : BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY
+ Repo -> DB : query approved items + allocation aggregates
+ DB --> Repo : consistent snapshot
+ Repo -> DB : COMMIT
+ Repo --> MS : snapshot
+ MS -> MS : filter / deterministic ordering / local balances
+ MS --> UI : candidates or empty list
+ UI --> Admin : display proposals (not reserved)
+end
 @enduml

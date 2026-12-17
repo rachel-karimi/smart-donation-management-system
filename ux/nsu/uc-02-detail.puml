@@ -7,6 +7,9 @@ class "S03 Donor dashboard" as S03 <<NavigationUnit>> {
   New donation()
   My donation()
   My allocation()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
 }
 class "S07 Submit donation" as S07 <<NavigationUnit>> {
   content : DonationForm
@@ -22,14 +25,20 @@ class "S07 Submit donation" as S07 <<NavigationUnit>> {
 class "S09 Submission detail" as S09 <<NavigationUnit>> {
   content : SubmissionDetail
   Back to dashboard()
+  View correction reason (RETURNED)()
 }
 class "S38 Submission needs correction" as S38 <<NavigationUnit>> {
   content : CorrectionDetail
   Correct and resubmit()
   Back to dashboard()
 }
-S03 --> S07 : continue
-S07 --> S09 : continue
-S09 --> S38 : returned by admin
-S38 --> S07 : correct/resubmit
+S03 --> S07 : new submission
+S03 --> S09 : view own submission
+S07 --> S07 : invalid fields / scope conflict
+S07 --> S09 : valid submit or resubmit
+S07 --> S03 : cancel
+S09 --> S38 : RETURNED / own record
+S38 --> S07 : correct same submission ID
+S38 --> S03 : back
+S09 --> S03 : back
 @enduml

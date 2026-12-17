@@ -7,8 +7,11 @@ state "S14 Allocation — donor" as S14
 state "S15 Record dispatch" as S15
 state "S26 Dispatch recorded" as S26
 [*] --> S03
-S03 --> S14 : continue
-S14 --> S15 : continue
-S15 --> S26 : continue
-S15 --> S14 : cancel / invalid state
+S03 --> S14 : own allocation
+S14 --> S15 : RESERVED / not expired
+S15 --> S15 : invalid reference or reported date
+S15 --> S14 : cancel / state conflict or expired
+S15 --> S26 : dispatch committed
+S26 --> S03 : back
+S14 --> S03 : back
 @enduml

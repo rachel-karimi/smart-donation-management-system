@@ -1,0 +1,17 @@
+@startuml
+title Account status — registration and organization verification
+skinparam shadowing false
+state Initial <<choice>>
+[*] --> Initial : permitted account creation
+Initial --> ACTIVE : donor / recipient / provisioned admin
+Initial --> PENDING_VERIFICATION : organization self-registers
+PENDING_VERIFICATION --> ACTIVE : admin verifies [reason] / audit + outbox
+PENDING_VERIFICATION --> REJECTED : admin rejects [reason] / audit + outbox
+note right of PENDING_VERIFICATION
+ Authenticated limited access:
+ profile, verification status, own inbox.
+ No campaign creation or reporting.
+end note
+note right of REJECTED : Limited access; reapplication policy not defined in baseline.
+note right of ACTIVE : Protected operations still require role and ownership.
+@enduml

@@ -9,11 +9,16 @@ state "S34 Reservation cancelled" as S34
 state "S30 Resolve dispute" as S30
 state "S35 Resolution recorded" as S35
 [*] --> S06
-S06 --> S18 : continue
-S18 --> S29 : continue
-S29 --> S34 : continue
-S18 --> S30 : disputed allocation
-S30 --> S35 : verified resolution
-S29 --> S18 : cancel
-S30 --> S18 : cancel
+S06 --> S18 : review allocation
+S18 --> S29 : RESERVED
+S29 --> S29 : missing reason
+S29 --> S34 : CANCELLED committed
+S18 --> S30 : DISPUTED
+S30 --> S30 : missing evidence/reason
+S30 --> S35 : verified resolution committed
+S29 --> S18 : cancel / conflict
+S30 --> S18 : cancel / conflict
+S18 --> S06 : back
+S34 --> S06 : back
+S35 --> S18 : back
 @enduml

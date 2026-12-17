@@ -2,15 +2,28 @@
 title UC-13 - Read notifications (graph)
 skinparam shadowing false
 left to right direction
-state "S06 Admin dashboard" as S06
-state "S23 Notifications" as S23
 state "S03 Donor dashboard" as S03
+state "S23 Notifications" as S23
 state "S04 Recipient dashboard" as S04
 state "S05 Organization dashboard" as S05
-[*] --> S06
-S06 --> S23 : continue
-S03 --> S23 : own notifications
-S04 --> S23 : own notifications
-S05 --> S23 : own notifications
-S23 --> S23 : mark read
+state "S06 Admin dashboard" as S06
+state "Limited organization workspace (planned)" as LORG
+state Entry <<choice>>
+[*] --> Entry
+Entry --> S03 : authenticated role
+Entry --> S04 : authenticated role
+Entry --> S05 : authenticated role
+Entry --> S06 : authenticated role
+Entry --> LORG : authenticated role
+S03 --> S23 : own inbox
+S04 --> S23 : own inbox
+S05 --> S23 : own inbox
+S06 --> S23 : own inbox
+LORG --> S23 : own inbox
+S23 --> S03 : back / same role
+S23 --> S04 : back / same role
+S23 --> S05 : back / same role
+S23 --> S06 : back / same role
+S23 --> LORG : back / same role
+S23 --> S23 : mark own notification read / refresh
 @enduml

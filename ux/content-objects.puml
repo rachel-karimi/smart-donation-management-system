@@ -1,171 +1,36 @@
 @startuml
-title Phase 4 - Content objects
+title Screen content model — role-scoped views
 skinparam shadowing false
-left to right direction
-class RoleDashboard <<ContentObject>> {
-  role
-  summaryMetrics
-  quickActions
-}
-class AccountForm <<ContentObject>> {
+skinparam classAttributeIconSize 0
+hide empty members
+package "account-shared" {
+class "S01 AccountForm" as account_shared_S01 <<ViewModel>> {
   Email
   Password
+  Sign in (authenticated role)()
   Create account()
-  Sign in (demo)()
 }
-RoleDashboard ..> AccountForm
-class RegistrationForm <<ContentObject>> {
+class "S02 RegistrationForm" as account_shared_S02 <<ViewModel>> {
   Email
   Password
-  Region
   Role
-  Back to sign in()
+  Region
   Submit registration()
+  Back to sign in()
 }
-RoleDashboard ..> RegistrationForm
-class DonationForm <<ContentObject>> {
-  Campaign
-  Category
-  Expiry (optional)
-  Quantity
+class "S24 Feedback" as account_shared_S24 <<ViewModel>> {
+  Return to sign in()
+}
+class "S36 ProfileForm" as account_shared_S36 <<ViewModel>> {
+  Email
   Region
-  Unit
+  Save profile()
   Cancel()
-  Submit for review()
 }
-RoleDashboard ..> DonationForm
-class RequestForm <<ContentObject>> {
-  Campaign
-  Category
-  Priority evidence
-  Quantity
-  Region
-  Supporting document (optional)
-  Unit
-  Cancel()
-  Submit for review()
-}
-RoleDashboard ..> RequestForm
-class SubmissionDetail <<ContentObject>> {
-  reference
-  approval status
-  category
-  quantity
-  region
+class "S37 Feedback" as account_shared_S37 <<ViewModel>> {
   Back to dashboard()
 }
-RoleDashboard ..> SubmissionDetail
-class ReviewQueue <<ContentObject>> {
-  reference
-  submission type
-  status
-  submitted date
-  Back to dashboard()
-  Open review()
-}
-RoleDashboard ..> ReviewQueue
-class ReviewCard <<ContentObject>> {
-  submission reference
-  evidence summary
-  decision
-  reason
-  verified priority
-  Decision
-  Reason
-  Verified priority (request only)
-  Back to queue()
-  Record decision()
-}
-RoleDashboard ..> ReviewCard
-class MatchProposalCard <<ContentObject>> {
-  donation ID
-  request ID
-  scope
-  region
-  verified priority
-  proposed quantity
-  available quantity
-  outstanding quantity
-  Back to dashboard()
-  Regenerate proposals()
-  Review reservation()
-}
-RoleDashboard ..> MatchProposalCard
-class ReservationForm <<ContentObject>> {
-  donation ID
-  request ID
-  available quantity
-  outstanding quantity
-  reserved amount
-  Cancel()
-  Confirm 6 packages()
-}
-RoleDashboard ..> ReservationForm
-class AllocationCard <<ContentObject>> {
-  allocation ID
-  status
-  category
-  allocated quantity
-  dispatch reference
-  Back to dashboard()
-  Confirm receipt()
-  Record dispatch()
-  Report discrepancy()
-}
-RoleDashboard ..> AllocationCard
-class DispatchForm <<ContentObject>> {
-  Dispatch date
-  Dispatch reference
-  Cancel()
-  Record dispatch()
-}
-RoleDashboard ..> DispatchForm
-class ReceiptForm <<ContentObject>> {
-  Confirmation
-  Cancel()
-  Confirm receipt()
-}
-RoleDashboard ..> ReceiptForm
-class AllocationReview <<ContentObject>> {
-  allocation ID
-  status
-  quantity
-  Back to dashboard()
-  Cancel reserved allocation()
-  Resolve disputed allocation()
-}
-RoleDashboard ..> AllocationReview
-class CampaignForm <<ContentObject>> {
-  Category
-  Description
-  End date
-  Start date
-  Target quantity
-  Title
-  Unit
-  Cancel()
-  Submit for review()
-}
-RoleDashboard ..> CampaignForm
-class CampaignSummary <<ContentObject>> {
-  campaign ID
-  title
-  status
-  target
-  reserved
-  delivered
-  Back to dashboard()
-}
-RoleDashboard ..> CampaignSummary
-class ClosureForm <<ContentObject>> {
-  Reason
-  Cancel()
-  Confirm closure()
-}
-RoleDashboard ..> ClosureForm
-class ReportView <<ContentObject>> {
-  category
-  unit
+class "S22 ReportView" as account_shared_S22 <<ViewModel>> {
   reserved
   delivered
   cancelled
@@ -174,58 +39,268 @@ class ReportView <<ContentObject>> {
   Unit
   Back to dashboard()
 }
-RoleDashboard ..> ReportView
-class NotificationList <<ContentObject>> {
+class "S23 NotificationList" as account_shared_S23 <<ViewModel>> {
+  notificationId
   message
-  timestamp
-  read status
+  occurredAt
+  readAt
+  Mark own notification read()
   Back to dashboard()
-  Mark demo notification read()
 }
-RoleDashboard ..> NotificationList
-class Feedback <<ContentObject>> {
-  outcome
-  status
-  message
-  Back to allocation review()
-  Back to dashboard()
-  Refresh proposals()
-  Regenerate proposals()
-  Return to queue()
-  Return to sign in()
 }
-RoleDashboard ..> Feedback
-class DisputeForm <<ContentObject>> {
-  Reason
-  Cancel()
-  Submit dispute()
+package "donor" {
+class "S03 RoleDashboard" as donor_S03 <<ViewModel>> {
+  New donation()
+  My donation()
+  My allocation()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
 }
-RoleDashboard ..> DisputeForm
-class CancellationForm <<ContentObject>> {
-  Reason
-  Cancel()
-  Confirm cancellation()
-}
-RoleDashboard ..> CancellationForm
-class ResolutionForm <<ContentObject>> {
-  Evidence / reason
-  Resolution
-  Cancel()
-  Record resolution()
-}
-RoleDashboard ..> ResolutionForm
-class ProfileForm <<ContentObject>> {
-  Email
+class "S07 DonationForm" as donor_S07 <<ViewModel>> {
+  Category
+  Unit
+  Quantity
   Region
+  Campaign
+  Expiry (optional)
+  Submit for review()
   Cancel()
-  Save profile()
 }
-RoleDashboard ..> ProfileForm
-class CorrectionDetail <<ContentObject>> {
-  approval state
-  review reason
+class "S09 SubmissionDetail" as donor_S09 <<ViewModel>> {
+  reference
+  approvalStatus
+  reviewReason
+  category
+  quantity
+  region
   Back to dashboard()
-  Correct and resubmit()
+  View correction reason (RETURNED)()
 }
-RoleDashboard ..> CorrectionDetail
+class "S14 AllocationCard" as donor_S14 <<ViewModel>> {
+  allocationId
+  status
+  quantity
+  dispatch reference
+  Record dispatch()
+  Back to dashboard()
+}
+class "S15 DispatchForm" as donor_S15 <<ViewModel>> {
+  Dispatch reference
+  Reported dispatch date
+  Record dispatch()
+  Cancel()
+}
+class "S26 Feedback" as donor_S26 <<ViewModel>> {
+  Back to dashboard()
+}
+class "S38 CorrectionDetail" as donor_S38 <<ViewModel>> {
+  submissionId
+  approvalStatus
+  reason
+  Correct and resubmit()
+  Back to dashboard()
+}
+}
+package "recipient" {
+class "S04 RoleDashboard" as recipient_S04 <<ViewModel>> {
+  New request()
+  My request()
+  My allocation()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
+}
+class "S08 RequestForm" as recipient_S08 <<ViewModel>> {
+  Category
+  Unit
+  Quantity
+  Region
+  Campaign
+  Priority evidence
+  Supporting document (optional)
+  Submit for review()
+  Cancel()
+}
+class "S09 SubmissionDetail" as recipient_S09 <<ViewModel>> {
+  reference
+  approvalStatus
+  reviewReason
+  category
+  quantity
+  region
+  Back to dashboard()
+  View correction reason (RETURNED)()
+}
+class "S16 AllocationCard" as recipient_S16 <<ViewModel>> {
+  allocationId
+  status
+  quantity
+  dispatch reference
+  Confirm receipt()
+  Report discrepancy()
+  Back to dashboard()
+}
+class "S17 ReceiptForm" as recipient_S17 <<ViewModel>> {
+  Confirmation
+  Confirm receipt()
+  Cancel()
+}
+class "S27 DisputeForm" as recipient_S27 <<ViewModel>> {
+  Reason
+  Submit dispute()
+  Cancel()
+}
+class "S28 Feedback" as recipient_S28 <<ViewModel>> {
+  Back to dashboard()
+}
+class "S33 Feedback" as recipient_S33 <<ViewModel>> {
+  Back to dashboard()
+}
+class "S38 CorrectionDetail" as recipient_S38 <<ViewModel>> {
+  submissionId
+  approvalStatus
+  reason
+  Correct and resubmit()
+  Back to dashboard()
+}
+}
+package "organization" {
+class "S05 RoleDashboard" as organization_S05 <<ViewModel>> {
+  New campaign()
+  Campaign summary()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
+}
+class "LORG VerificationStatus" as organization_LORG <<ViewModel>> {
+  accountStatus
+  Edit profile()
+  Notifications()
+  Sign out()
+  Edit own profile()
+  Read own notifications()
+}
+class "S19 CampaignForm" as organization_S19 <<ViewModel>> {
+  Title
+  Description
+  Category
+  Unit
+  Target quantity
+  Start date
+  End date
+  Submit for review()
+  Cancel()
+}
+class "S20 CampaignSummary" as organization_S20 <<ViewModel>> {
+  campaignId
+  status
+  target
+  reserved
+  delivered
+  Back to dashboard()
+  View correction reason (RETURNED)()
+}
+class "S31 Feedback" as organization_S31 <<ViewModel>> {
+  Back to dashboard()
+}
+class "S38 CorrectionDetail" as organization_S38 <<ViewModel>> {
+  submissionId
+  approvalStatus
+  reason
+  Correct and resubmit()
+  Back to dashboard()
+}
+}
+package "admin" {
+class "S06 RoleDashboard" as admin_S06 <<ViewModel>> {
+  Review queue()
+  Match proposals()
+  Allocation review()
+  Campaign closure()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
+}
+class "S10 ReviewQueue" as admin_S10 <<ViewModel>> {
+  record type
+  reference
+  status
+  submittedAt
+  Open review()
+  Back to dashboard()
+}
+class "S11 ReviewCard" as admin_S11 <<ViewModel>> {
+  entityType
+  entityId
+  evidence summary
+  Verified priority (request only)
+  Decision
+  Reason
+  Record decision()
+  Back to queue()
+}
+class "S12 MatchProposalCard" as admin_S12 <<ViewModel>> {
+  donationId
+  requestId
+  proposed quantity
+  scope
+  outstanding quantities
+  Review reservation()
+  Regenerate proposals()
+  Back to dashboard()
+}
+class "S13 ReservationForm" as admin_S13 <<ViewModel>> {
+  donationId
+  requestId
+  quantity
+  commandId
+  Confirm candidate quantity()
+  Cancel()
+}
+class "S18 AllocationReview" as admin_S18 <<ViewModel>> {
+  allocationId
+  status
+  quantity
+  Cancel reserved allocation()
+  Resolve disputed allocation()
+  Back to dashboard()
+}
+class "S21 ClosureForm" as admin_S21 <<ViewModel>> {
+  Reason
+  Confirm closure()
+  Cancel()
+}
+class "S25 Feedback" as admin_S25 <<ViewModel>> {
+  Return to queue()
+}
+class "S29 CancellationForm" as admin_S29 <<ViewModel>> {
+  Reason
+  Confirm cancellation()
+  Cancel()
+}
+class "S30 ResolutionForm" as admin_S30 <<ViewModel>> {
+  Resolution
+  Evidence / reason
+  Record resolution()
+  Cancel()
+}
+class "S32 Feedback" as admin_S32 <<ViewModel>> {
+  Back to dashboard()
+}
+class "S34 Feedback" as admin_S34 <<ViewModel>> {
+  Back to dashboard()
+}
+class "S35 Feedback" as admin_S35 <<ViewModel>> {
+  Back to allocation review()
+}
+class "S39 Feedback" as admin_S39 <<ViewModel>> {
+  Regenerate proposals()
+}
+class "S40 Feedback" as admin_S40 <<ViewModel>> {
+  Refresh proposals()
+  Back to dashboard()
+}
+}
+note "Shared data types are reused; actions are scoped to screen, role and state.\nLORG is a proposed limited-access organization view." as ScopeNote
 @enduml

@@ -1,15 +1,24 @@
 digraph G {
-graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-11 | Reports and history - graph"];
-node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
-edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
-S06 [label="S06 Admin dashboard"];
-S22 [label="S22 Reports & history"];
+graph [rankdir=LR,bgcolor="white",pad=0.25,labelloc=t,label="UC-11 | Reports and history (graph)"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",fontname="DejaVu Sans"];
+edge [fontname="DejaVu Sans",fontsize=10];
 S03 [label="S03 Donor dashboard"];
+S22 [label="S22 Reports & history"];
 S04 [label="S04 Recipient dashboard"];
 S05 [label="S05 Organization dashboard"];
-start [shape=point,label=""]; start -> S06;
-S06 -> S22 [label="continue"];
+S06 [label="S06 Admin dashboard"];
+start [shape=point,label=""];
+start -> S03;
+start -> S04;
+start -> S05;
+start -> S06;
 S03 -> S22 [label="own history"];
 S04 -> S22 [label="own history"];
-S05 -> S22 [label="own campaign summary"];
+S05 -> S22 [label="own campaign aggregates"];
+S06 -> S22 [label="aggregate operations"];
+S22 -> S03 [label="back / same role"];
+S22 -> S04 [label="back / same role"];
+S22 -> S05 [label="back / same role"];
+S22 -> S06 [label="back / same role"];
+S22 -> S22 [label="change filters / paginate"];
 }

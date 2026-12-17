@@ -1,13 +1,21 @@
 @startuml
-title Campaign State
+title Campaign lifecycle (single status)
 skinparam shadowing false
 [*] --> PENDING_REVIEW : verified organization submits
-PENDING_REVIEW --> RETURNED : admin returns
-RETURNED --> PENDING_REVIEW : correct/resubmit
-PENDING_REVIEW --> REJECTED : admin rejects
-PENDING_REVIEW --> ACTIVE : admin approves
-ACTIVE --> CLOSED : admin closes
-note right of ACTIVE : New pledges only within date interval
-and matching category/unit
-note right of CLOSED : Existing allocations may finish
+PENDING_REVIEW --> RETURNED : admin returns [reason]
+RETURNED --> PENDING_REVIEW : owning verified org corrects/resubmits
+PENDING_REVIEW --> REJECTED : admin rejects [reason]
+PENDING_REVIEW --> ACTIVE : admin approves [reason; endAt > now]
+ACTIVE --> CLOSED : admin closes [reason]
+note right of ACTIVE
+ New scoped donation / request allowed only
+ when startAt <= server now < endAt
+ and category/unit matches.
+ End date alone does not close status.
+end note
+note right of CLOSED
+ Blocks new pledges/requests.
+ Existing valid approved pairs may match;
+ existing allocations may finish.
+end note
 @enduml

@@ -1,56 +1,69 @@
 @startuml
-title Components
+title Modular monolith component boundaries
 skinparam shadowing false
 left to right direction
-component "Web UI" as UI
-component "Identity & Access" as ID
-component "Donation" as D
-component "Request" as R
-component "Campaign" as C
-component "Allocation / Matching" as M
-component "Review" as V
-component "Reporting" as P
-component "Audit" as A
-component "Notification / Outbox" as N
-component "Persistence / Unit of Work" as U
+component "Web client" as UI
+package "Single application / API" {
+ component "HTTP controllers" as API
+ component "Identity & Access" as ID
+ component "Donation" as D
+ component "Request" as R
+ component "Campaign" as C
+ component "Allocation / Matching" as M
+ component "Review orchestration" as V
+ component "Reporting" as P
+ component "Audit" as A
+ component "Notification / Outbox" as N
+ component "Persistence / Unit of Work" as U
+}
+component "Outbox worker\n(same codebase)" as W
 database PostgreSQL as DB
-UI --> ID
-UI --> D
-UI --> R
-UI --> C
-UI --> V
-UI --> M
-UI --> P
-UI --> N : inbox
+component "Private evidence storage" as E
+UI --> API : HTTPS / JSON
+API --> ID
+API --> D
+API --> R
+API --> C
+API --> V
+API --> M
+API --> P
+API --> N
 D ..> ID
 R ..> ID
 C ..> ID
 M ..> ID
-V ..> ID
+V ..> ID : verify organization
 P ..> ID
-N ..> ID : inbox authorization
-D ..> C : validate scope
-R ..> C : validate scope
+N ..> ID : own inbox only
+D ..> C : check scope
+R ..> C : check scope
 M ..> D : eligibility
 M ..> R : eligibility
 V ..> D
 V ..> R
 V ..> C
-M ..> A
-M ..> N
-V ..> A
-V ..> N
 D ..> A
 R ..> A
 C ..> A
+ID ..> A
+M ..> A
+V ..> A
+M ..> N
+V ..> N
 C ..> N
 D ..> U
 R ..> U
 C ..> U
 M ..> U
+V ..> U
 P ..> U
 A ..> U
 N ..> U
 ID ..> U
 U --> DB
+W --> U : DB-backed claim + notifications
+R --> E : authorized evidence reference
+V --> E : restricted read
+M --> E : restricted resolution evidence
+note bottom of U : Shared transaction for mutations, audit and outbox.
 @enduml

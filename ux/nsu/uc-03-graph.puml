@@ -7,8 +7,13 @@ state "S08 Submit aid request" as S08
 state "S09 Submission detail" as S09
 state "S38 Submission needs correction" as S38
 [*] --> S04
-S04 --> S08 : continue
-S08 --> S09 : continue
-S09 --> S38 : returned by admin
-S38 --> S08 : correct/resubmit
+S04 --> S08 : new submission
+S04 --> S09 : view own submission
+S08 --> S08 : invalid fields / scope conflict
+S08 --> S09 : valid submit or resubmit
+S08 --> S04 : cancel
+S09 --> S38 : RETURNED / own record
+S38 --> S08 : correct same submission ID
+S38 --> S04 : back
+S09 --> S04 : back
 @enduml

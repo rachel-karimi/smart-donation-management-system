@@ -7,8 +7,13 @@ state "S07 Submit donation" as S07
 state "S09 Submission detail" as S09
 state "S38 Submission needs correction" as S38
 [*] --> S03
-S03 --> S07 : continue
-S07 --> S09 : continue
-S09 --> S38 : returned by admin
-S38 --> S07 : correct/resubmit
+S03 --> S07 : new submission
+S03 --> S09 : view own submission
+S07 --> S07 : invalid fields / scope conflict
+S07 --> S09 : valid submit or resubmit
+S07 --> S03 : cancel
+S09 --> S38 : RETURNED / own record
+S38 --> S07 : correct same submission ID
+S38 --> S03 : back
+S09 --> S03 : back
 @enduml

@@ -1,33 +1,50 @@
 @startuml
-title Reservation Sequence
+title Atomic allocation reservation and idempotency
 skinparam shadowing false
 actor Administrator as Admin
-boundary "Admin UI" as UI
+boundary "Admin UI / API" as UI
 control AllocationService as AS
 participant "Unit of Work / Repositories" as Repo
 database PostgreSQL as DB
-Admin -> UI : Confirm proposed quantity
-UI -> AS : reserve(actor, commandId, proposal)
-AS -> AS : authorize and validate q > 0
-AS -> Repo : begin; lock donation then request
-Repo -> DB : BEGIN; SELECT FOR UPDATE
-AS -> Repo : findByCommandId(commandId)
-alt same command and payload
+Admin -> UI : Confirm candidate and quantity
+UI -> AS : reserve(actor, commandId, donationId, requestId, q)
+AS -> AS : require active ADMIN; validate q > 0
+alt unauthorized or malformed
+ AS --> UI : 403 / 422
+else authorized
+ AS -> Repo : begin READ COMMITTED; find commandId
+ Repo -> DB : BEGIN; SELECT allocation
+ alt command exists
+  AS -> AS : compare reservedBy + donationId + requestId + q
   AS -> Repo : end transaction
-  AS --> UI : existing allocation
-else new command
-  AS -> Repo : read approval, compatibility and balances
-  alt eligible and sufficient balance
-    AS -> Repo : save allocation + audit + outbox
-    Repo -> DB : INSERT records; COMMIT
+  AS --> UI : same intent: existing allocation; otherwise 409
+ else new command
+  AS -> Repo : lock donation then request FOR UPDATE
+  Repo -> DB : lock both parent rows
+  AS -> Repo : re-read current rows, command and balances
+  Repo --> AS : current snapshot (after locks)
+  AS -> AS : server now; validate approval, exact pair,\nexpiry, q <= both outstanding balances
+  alt duplicate command now exists
+   AS -> Repo : end transaction
+   AS --> UI : same actor/payload: existing; otherwise 409
+  else stale / invalid
+   AS -> Repo : rollback
+   AS --> UI : 409 Conflict / regenerate
+  else valid
+   AS -> Repo : insert allocation + audit + outbox
+   Repo -> DB : INSERT ... unique command_id
+   alt insert succeeds
+    Repo -> DB : COMMIT
     AS --> UI : RESERVED allocation
-  else invalid / stale
+   else unique command collision
     Repo -> DB : ROLLBACK
-    AS --> UI : conflict
+    AS -> Repo : read committed winning command in new transaction
+    AS --> UI : same actor/payload: existing; otherwise 409
+   else other DB error
+    Repo -> DB : ROLLBACK
+    AS --> UI : error; retry transient failures safely
+   end
   end
-else same command different payload
-  Repo -> DB : ROLLBACK
-  AS --> UI : conflict
+ end
 end
-note over Repo,DB : Unique command conflict: rollback and compare prior payload.
 @enduml

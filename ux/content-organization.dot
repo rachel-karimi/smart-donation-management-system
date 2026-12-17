@@ -1,16 +1,17 @@
 digraph G {
-graph [rankdir=LR,bgcolor="white",pad=0.3,labelloc=t,label="Content objects | organization",fontname="DejaVu Sans"];
-node [shape=box,style="rounded,filled",fillcolor="#eef6f4",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
-edge [color="#56717a",style=dashed];
-Hub [label="Workspace / navigation"];
-RoleDashboard [label="RoleDashboard\n\nAllocation review\nCampaign closure\nCampaign summary\nMatch proposals\nMy allocation\nMy donation\nMy request\nNew campaign\nNew donation\nNew request\nReview queue"];
-Hub -> RoleDashboard;
-CampaignForm [label="CampaignForm\nCategory\nDescription\nEnd date\nStart date\nTarget quantity\nTitle\nUnit\nCancel\nSubmit for review"];
-Hub -> CampaignForm;
-CampaignSummary [label="CampaignSummary\n\nBack to dashboard"];
-Hub -> CampaignSummary;
-Feedback [label="Feedback\n\nBack to allocation review\nBack to dashboard\nRefresh proposals\nRegenerate proposals\nReturn to queue\nReturn to sign in"];
-Hub -> Feedback;
-CorrectionDetail [label="CorrectionDetail\n\nBack to dashboard\nCorrect and resubmit"];
-Hub -> CorrectionDetail;
+graph [rankdir=LR,bgcolor="white",pad=0.3,labelloc=t,label="Content objects | organization"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",fontname="DejaVu Sans"];
+Hub [label="organization workspace"];
+S05 [label="S05 Organization dashboard\nRoleDashboard\nNew campaign\nCampaign summary\nEdit own profile\nRead own notifications\nView authorized reports"];
+Hub -> S05;
+LORG [label="Limited organization workspace (planned)\nVerificationStatus\naccountStatus\nEdit profile\nNotifications\nSign out\nEdit own profile\nRead own notifications"];
+Hub -> LORG;
+S19 [label="S19 Create campaign\nCampaignForm\nTitle\nDescription\nCategory\nUnit\nTarget quantity\nStart date\nEnd date\nSubmit for review\nCancel"];
+Hub -> S19;
+S20 [label="S20 Campaign summary\nCampaignSummary\ncampaignId\nstatus\ntarget\nreserved\ndelivered\nBack to dashboard\nView correction reason (RETURNED)"];
+Hub -> S20;
+S31 [label="S31 Campaign submitted\nFeedback\nBack to dashboard"];
+Hub -> S31;
+S38 [label="S38 Submission needs correction\nCorrectionDetail\nsubmissionId\napprovalStatus\nreason\nCorrect and resubmit\nBack to dashboard"];
+Hub -> S38;
 }

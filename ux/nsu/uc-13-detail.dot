@@ -1,15 +1,22 @@
 digraph G {
-graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-13 | Read notifications - detail"];
-node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
-edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
-S06 [label="S06 Admin dashboard\nRoleDashboard\nReview queue\nMatch proposals\nAllocation review\nCampaign closure"];
-S23 [label="S23 Notifications\nNotificationList\nMark demo notification read\nBack to dashboard"];
-S03 [label="S03 Donor dashboard\nRoleDashboard\nNew donation\nMy donation\nMy allocation"];
-S04 [label="S04 Recipient dashboard\nRoleDashboard\nNew request\nMy request\nMy allocation"];
-S05 [label="S05 Organization dashboard\nRoleDashboard\nNew campaign\nCampaign summary"];
-S06 -> S23 [label="continue"];
-S03 -> S23 [label="own notifications"];
-S04 -> S23 [label="own notifications"];
-S05 -> S23 [label="own notifications"];
-S23 -> S23 [label="mark read"];
+graph [rankdir=LR,bgcolor="white",pad=0.25,labelloc=t,label="UC-13 | Read notifications (detail)"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",fontname="DejaVu Sans"];
+edge [fontname="DejaVu Sans",fontsize=10];
+S03 [label="S03 Donor dashboard\nRoleDashboard\nNew donation\nMy donation\nMy allocation\nEdit own profile\nRead own notifications\nView authorized reports"];
+S23 [label="S23 Notifications\nNotificationList\nMark own notification read\nBack to dashboard"];
+S04 [label="S04 Recipient dashboard\nRoleDashboard\nNew request\nMy request\nMy allocation\nEdit own profile\nRead own notifications\nView authorized reports"];
+S05 [label="S05 Organization dashboard\nRoleDashboard\nNew campaign\nCampaign summary\nEdit own profile\nRead own notifications\nView authorized reports"];
+S06 [label="S06 Admin dashboard\nRoleDashboard\nReview queue\nMatch proposals\nAllocation review\nCampaign closure\nEdit own profile\nRead own notifications\nView authorized reports"];
+LORG [label="Limited organization workspace (planned)\nVerificationStatus\nEdit profile\nNotifications\nSign out\nEdit own profile\nRead own notifications"];
+S03 -> S23 [label="own inbox"];
+S04 -> S23 [label="own inbox"];
+S05 -> S23 [label="own inbox"];
+S06 -> S23 [label="own inbox"];
+LORG -> S23 [label="own inbox"];
+S23 -> S03 [label="back / same role"];
+S23 -> S04 [label="back / same role"];
+S23 -> S05 [label="back / same role"];
+S23 -> S06 [label="back / same role"];
+S23 -> LORG [label="back / same role"];
+S23 -> S23 [label="mark own notification read / refresh"];
 }

@@ -6,10 +6,14 @@ state "S12 Match proposals" as S12
 state "S13 Confirm reservation" as S13
 state "S18 Allocation review" as S18
 state "S39 Reservation conflict" as S39
+state "S06 Admin dashboard" as S06
 [*] --> S12
-S12 --> S13 : continue
-S13 --> S18 : continue
-S13 --> S39 : stale/conflict
-S39 --> S12 : refresh
+S12 --> S13 : review candidate
+S13 --> S18 : reservation committed / same intent replay
+S13 --> S39 : stale or command conflict
+S39 --> S12 : regenerate
 S13 --> S12 : cancel
+S12 --> S12 : refresh
+S12 --> S06 : back
+S18 --> S06 : back
 @enduml

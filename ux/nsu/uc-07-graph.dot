@@ -1,14 +1,18 @@
 digraph G {
-graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-07 | Dispatch donation - graph"];
-node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
-edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+graph [rankdir=LR,bgcolor="white",pad=0.25,labelloc=t,label="UC-07 | Dispatch donation (graph)"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",fontname="DejaVu Sans"];
+edge [fontname="DejaVu Sans",fontsize=10];
 S03 [label="S03 Donor dashboard"];
 S14 [label="S14 Allocation — donor"];
 S15 [label="S15 Record dispatch"];
 S26 [label="S26 Dispatch recorded"];
-start [shape=point,label=""]; start -> S03;
-S03 -> S14 [label="continue"];
-S14 -> S15 [label="continue"];
-S15 -> S26 [label="continue"];
-S15 -> S14 [label="cancel / invalid state"];
+start [shape=point,label=""];
+start -> S03;
+S03 -> S14 [label="own allocation"];
+S14 -> S15 [label="RESERVED / not expired"];
+S15 -> S15 [label="invalid reference or reported date"];
+S15 -> S14 [label="cancel / state conflict or expired"];
+S15 -> S26 [label="dispatch committed"];
+S26 -> S03 [label="back"];
+S14 -> S03 [label="back"];
 }

@@ -5,7 +5,7 @@ node "Client device" as Client {
  artifact "Web browser" as Browser
 }
 node "Application host" as Host {
- artifact "Web application (modular monolith)" as App
+ artifact "Web application / HTTP API\n(modular monolith)" as App
  artifact "Outbox worker" as Worker
 }
 node "Private database host" as Data {
@@ -16,7 +16,8 @@ node "Backup storage" as Backup
 Browser --> App : HTTPS
 App --> DB : SQL / TLS
 Worker --> DB : SQL / TLS
-App --> Store : authorized object access
-DB --> Backup : scheduled encrypted backup
+App --> Store : authorized evidence access / TLS
+DB --> Backup : scheduled encrypted DB backup
+Store --> Backup : scheduled encrypted evidence backup
 note bottom of Host : Proposed topology; no production deployment
 @enduml

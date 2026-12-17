@@ -1,106 +1,137 @@
 @startuml
-title Erd
+title Logical PostgreSQL ERD
 skinparam shadowing false
 hide circle
-entity User {
- * id : UUID <<PK>>
+entity "users" as U {
+ * id : uuid <<PK>>
  --
  * email : text <<UQ>>
  * password_hash : text
- * role : text
- * account_status : text
- region : text
+ * role : role
+ * account_status : account_status
+ * region : text
 }
-entity Campaign {
- * id : UUID <<PK>>
+entity "campaigns" as C {
+ * id : uuid <<PK>>
  --
- * organization_id : UUID <<FK>>
+ * organization_id : uuid <<FK>>
  * title : text
+ * description : text
  * category : text
  * unit : text
  * target_quantity : bigint
- * approval_status : text
- * lifecycle : text
- * start_at : timestamp
- * end_at : timestamp
+ * status : campaign_status
+ * start_at : timestamptz
+ * end_at : timestamptz
 }
-entity Donation {
- * id : UUID <<PK>>
+entity "donations" as D {
+ * id : uuid <<PK>>
  --
- * donor_id : UUID <<FK>>
- campaign_id : UUID <<FK>>
+ * donor_id : uuid <<FK>>
+ campaign_id : uuid <<FK>>
  * category : text
  * unit : text
  * quantity : bigint
  * region : text
- expires_at : timestamp
- * approval_status : text
- approved_at : timestamp
+ expires_at : timestamptz
+ * approval_status : approval_status
+ approved_at : timestamptz
 }
-entity AidRequest {
- * id : UUID <<PK>>
+entity "aid_requests" as R {
+ * id : uuid <<PK>>
  --
- * recipient_id : UUID <<FK>>
- campaign_id : UUID <<FK>>
+ * recipient_id : uuid <<FK>>
+ campaign_id : uuid <<FK>>
  * category : text
  * unit : text
  * quantity : bigint
  * region : text
- verified_priority : integer
- * approval_status : text
- approved_at : timestamp
+ * priority_evidence : text
  evidence_ref : text
+ verified_priority : smallint
+ * approval_status : approval_status
+ approved_at : timestamptz
 }
-entity Allocation {
- * id : UUID <<PK>>
+entity "allocations" as A {
+ * id : uuid <<PK>>
  --
- * donation_id : UUID <<FK>>
- * request_id : UUID <<FK>>
- * command_id : UUID <<UQ>>
+ * donation_id : uuid <<FK>>
+ * request_id : uuid <<FK>>
+ * reserved_by : uuid <<FK>>
+ * command_id : uuid <<UQ>>
  * quantity : bigint
- * status : text
- * reserved_at : timestamp
- dispatched_at : timestamp
- delivered_at : timestamp
+ * status : allocation_status
+ * reserved_at : timestamptz
+ dispatched_at : timestamptz
+ reported_dispatch_date : date
+ delivered_at : timestamptz
  dispatch_ref : text
 }
-entity AuditEvent {
- * id : UUID <<PK>>
+entity "audit_events" as AU {
+ * id : uuid <<PK>>
  --
- * actor_id : UUID <<FK>>
+ * actor_id : uuid <<FK>>
  * entity_type : text
- * entity_id : UUID
+ * entity_id : uuid
  * action : text
  reason : text
- * occurred_at : timestamp
+ evidence_ref : text
+ * occurred_at : timestamptz
 }
-entity OutboxEvent {
- * id : UUID <<PK>>
+entity "outbox_events" as E {
+ * id : uuid <<PK>>
  --
  * event_type : text
- * entity_id : UUID
+ * entity_type : text
+ * entity_id : uuid
  * payload : jsonb
- * occurred_at : timestamp
- processed_at : timestamp
+ * occurred_at : timestamptz
+ processed_at : timestamptz
  * attempts : integer
 }
-entity Notification {
- * id : UUID <<PK>>
+entity "notifications" as N {
+ * id : uuid <<PK>>
  --
- * user_id : UUID <<FK>>
- * event_id : UUID <<FK>>
+ * user_id : uuid <<FK>>
+ * event_id : uuid <<FK>>
  * message : text
- read_at : timestamp
+ read_at : timestamptz
 }
-User ||--o{ Campaign
-User ||--o{ Donation
-User ||--o{ AidRequest
-Campaign |o--o{ Donation
-Campaign |o--o{ AidRequest
-Donation ||--o{ Allocation
-AidRequest ||--o{ Allocation
-User ||--o{ AuditEvent
-User ||--o{ Notification
-OutboxEvent ||--o{ Notification
-note bottom of Notification : UNIQUE(user_id, event_id)
+U ||--o{ C : organization
+U ||--o{ D : donor
+U ||--o{ R : recipient
+U ||--o{ A : reserved_by
+C |o--o{ D
+C |o--o{ R
+D ||--o{ A
+R ||--o{ A
+U ||--o{ AU
+U ||--o{ N
+E ||--o{ N
+note right of C
+CHECK target_quantity > 0
+CHECK start_at < end_at
+Single campaign status.
+end note
+note right of D
+CHECK quantity > 0
+APPROVED iff approved_at IS NOT NULL
+end note
+note right of R
+CHECK quantity > 0
+APPROVED requires approved_at
+and verified_priority in 1..5
+Other states: both NULL
+end note
+note right of A
+CHECK quantity > 0
+UNIQUE(command_id)
+INDEX(donation_id, status)
+INDEX(request_id, status)
+Cross-row balance, identity and compatibility:
+service transaction under parent row locks.
+end note
+note bottom of N : UNIQUE(user_id, event_id)
+note bottom of E : CHECK attempts >= 0; index unprocessed events
+note bottom of AU : Polymorphic entity reference; not a single-table FK.
 @enduml

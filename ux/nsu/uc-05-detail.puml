@@ -8,6 +8,9 @@ class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
   Match proposals()
   Allocation review()
   Campaign closure()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
 }
 class "S12 Match proposals" as S12 <<NavigationUnit>> {
   content : MatchProposalCard
@@ -20,7 +23,10 @@ class "S40 No compatible proposals" as S40 <<NavigationUnit>> {
   Refresh proposals()
   Back to dashboard()
 }
-S06 --> S12 : continue
-S12 --> S40 : no match
+S06 --> S12 : request proposals
+S12 --> S12 : regenerate
+S12 --> S40 : no compatible pair
 S40 --> S12 : refresh
+S12 --> S06 : back
+S40 --> S06 : back
 @enduml

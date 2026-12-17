@@ -1,12 +1,16 @@
 @startuml
-title Approval State
+title Donation and aid request approval
 skinparam shadowing false
-[*] --> PENDING_REVIEW : submit
-PENDING_REVIEW --> RETURNED : admin returns
-RETURNED --> PENDING_REVIEW : owner corrects/resubmits
-PENDING_REVIEW --> REJECTED : admin rejects
-PENDING_REVIEW --> APPROVED : admin approves
-note right of APPROVED : Material fields immutable
-Eligible subject to matching rules
-note right of REJECTED : Excluded from matching
+[*] --> PENDING_REVIEW : owner submits validated input / audit
+PENDING_REVIEW --> RETURNED : admin returns [reason]
+RETURNED --> PENDING_REVIEW : owner resubmits [authorized; valid scope]
+PENDING_REVIEW --> REJECTED : admin rejects [reason]
+PENDING_REVIEW --> APPROVED : admin approves [reason; request priority 1..5] / approvedAt = server now
+note right of APPROVED
+ Approval is independent of fulfillment.
+ Material fields immutable; matching still
+ requires scope, balance and expiry checks.
+end note
+note right of REJECTED : Terminal in this baseline.
+note bottom of RETURNED : Decision audit and notification outbox are atomic with transition.
 @enduml

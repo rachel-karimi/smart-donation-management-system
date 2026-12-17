@@ -1,22 +1,31 @@
 @startuml
-title Navigation
+title Server-authorized role navigation
 skinparam shadowing false
 start
-:Sign in / Register;
-:Role dashboard;
-switch (Role?)
+:Sign in / register permitted role;
+:Authenticate and retrieve server-side role/status;
+if (Credentials valid?) then (yes)
+else (no)
+ :Show sign-in error;
+ stop
+endif
+if (Organization not ACTIVE?) then (yes)
+ :Limited profile and inbox /\nverification status shown / no campaign action;
+ stop
+endif
+switch (Authenticated role)
 case (Donor)
- :Donation form / own allocations;
- :Pending detail / dispatch;
+ :Own dashboard;
+ :Submit/correct donation /\nview own allocations / dispatch RESERVED;
 case (Recipient)
- :Request form / own allocations;
- :Pending detail / receipt or dispute;
+ :Own dashboard;
+ :Submit/correct request /\nconfirm/dispute DISPATCHED;
 case (Organization)
- :Campaign form / own campaign summary;
+ :Own dashboard;
+ :Submit/correct campaign /\nview own campaign summary;
 case (Administrator)
- :Review queue / match proposals / disputes;
- :Decision / reserve / resolve / close campaign;
+ :Review submissions or organization accounts /\npropose/reserve / cancel/resolve / close campaign;
 endswitch
-:Role-scoped history and notifications;
+:Authorized reports / history / notifications / profile;
 stop
 @enduml

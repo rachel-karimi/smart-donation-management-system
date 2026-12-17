@@ -7,6 +7,9 @@ class "S03 Donor dashboard" as S03 <<NavigationUnit>> {
   New donation()
   My donation()
   My allocation()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
 }
 class "S14 Allocation — donor" as S14 <<NavigationUnit>> {
   content : AllocationCard
@@ -16,7 +19,7 @@ class "S14 Allocation — donor" as S14 <<NavigationUnit>> {
 class "S15 Record dispatch" as S15 <<NavigationUnit>> {
   content : DispatchForm
   Dispatch reference
-  Dispatch date
+  Reported dispatch date
   Record dispatch()
   Cancel()
 }
@@ -24,8 +27,11 @@ class "S26 Dispatch recorded" as S26 <<NavigationUnit>> {
   content : Feedback
   Back to dashboard()
 }
-S03 --> S14 : continue
-S14 --> S15 : continue
-S15 --> S26 : continue
-S15 --> S14 : cancel / invalid state
+S03 --> S14 : own allocation
+S14 --> S15 : RESERVED / not expired
+S15 --> S15 : invalid reference or reported date
+S15 --> S14 : cancel / state conflict or expired
+S15 --> S26 : dispatch committed
+S26 --> S03 : back
+S14 --> S03 : back
 @enduml

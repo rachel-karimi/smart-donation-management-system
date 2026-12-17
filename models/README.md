@@ -22,3 +22,6 @@ Core modeling sources organized by diagram type for analysis, architecture and V
 | 16 | [context](16-context.puml) | Context |
 | 17 | [outbox-sequence](17-outbox-sequence.puml) | Sequence |
 | 18 | [content-objects](18-content-objects.puml) | Content class |
+| 19 | [account-state](19-account-state.puml) | State machine (new: organization verification) |
+
+Revision: 18 original model IDs retained; 19 documents the pre-existing verification requirement. Campaign status is a single enum. Model 18 and ux/content-objects.puml are intentionally identical copies of the revised screen view model.

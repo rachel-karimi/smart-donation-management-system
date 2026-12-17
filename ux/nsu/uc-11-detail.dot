@@ -1,14 +1,19 @@
 digraph G {
-graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-11 | Reports and history - detail"];
-node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
-edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
-S06 [label="S06 Admin dashboard\nRoleDashboard\nReview queue\nMatch proposals\nAllocation review\nCampaign closure"];
+graph [rankdir=LR,bgcolor="white",pad=0.25,labelloc=t,label="UC-11 | Reports and history (detail)"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",fontname="DejaVu Sans"];
+edge [fontname="DejaVu Sans",fontsize=10];
+S03 [label="S03 Donor dashboard\nRoleDashboard\nNew donation\nMy donation\nMy allocation\nEdit own profile\nRead own notifications\nView authorized reports"];
 S22 [label="S22 Reports & history\nReportView\nCategory\nUnit\nBack to dashboard"];
-S03 [label="S03 Donor dashboard\nRoleDashboard\nNew donation\nMy donation\nMy allocation"];
-S04 [label="S04 Recipient dashboard\nRoleDashboard\nNew request\nMy request\nMy allocation"];
-S05 [label="S05 Organization dashboard\nRoleDashboard\nNew campaign\nCampaign summary"];
-S06 -> S22 [label="continue"];
+S04 [label="S04 Recipient dashboard\nRoleDashboard\nNew request\nMy request\nMy allocation\nEdit own profile\nRead own notifications\nView authorized reports"];
+S05 [label="S05 Organization dashboard\nRoleDashboard\nNew campaign\nCampaign summary\nEdit own profile\nRead own notifications\nView authorized reports"];
+S06 [label="S06 Admin dashboard\nRoleDashboard\nReview queue\nMatch proposals\nAllocation review\nCampaign closure\nEdit own profile\nRead own notifications\nView authorized reports"];
 S03 -> S22 [label="own history"];
 S04 -> S22 [label="own history"];
-S05 -> S22 [label="own campaign summary"];
+S05 -> S22 [label="own campaign aggregates"];
+S06 -> S22 [label="aggregate operations"];
+S22 -> S03 [label="back / same role"];
+S22 -> S04 [label="back / same role"];
+S22 -> S05 [label="back / same role"];
+S22 -> S06 [label="back / same role"];
+S22 -> S22 [label="change filters / paginate"];
 }

@@ -1,5 +1,5 @@
 @startuml
-title UC-04 - Review submission (detail)
+title UC-04 - Review submission / verify organization (detail)
 skinparam shadowing false
 left to right direction
 class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
@@ -8,6 +8,9 @@ class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
   Match proposals()
   Allocation review()
   Campaign closure()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
 }
 class "S10 Review queue" as S10 <<NavigationUnit>> {
   content : ReviewQueue
@@ -26,9 +29,11 @@ class "S25 Review recorded" as S25 <<NavigationUnit>> {
   content : Feedback
   Return to queue()
 }
-S06 --> S10 : continue
-S10 --> S11 : continue
-S11 --> S25 : continue
-S25 --> S10 : continue
+S06 --> S10 : review queue
+S10 --> S11 : open pending record / org
+S11 --> S11 : invalid decision / missing reason
+S11 --> S25 : decision committed; org approve/reject only
+S25 --> S10 : return to queue
 S11 --> S10 : cancel
+S10 --> S06 : back
 @enduml

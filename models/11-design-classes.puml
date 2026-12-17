@@ -1,18 +1,33 @@
 @startuml
-title Design Classes
+title Application services and persistence contracts
 skinparam shadowing false
 skinparam classAttributeIconSize 0
+interface UserRepository {
+ +findById(id): User
+ +lockById(id): User
+ +save(user): User
+}
 interface DonationRepository {
  +lockById(id): Donation
- +findApprovedEligible(now): List
+ +save(donation): Donation
 }
 interface RequestRepository {
  +lockById(id): AidRequest
- +findApprovedEligible(): List
+ +save(request): AidRequest
+}
+interface CampaignRepository {
+ +lockById(id): Campaign
+ +save(campaign): Campaign
+}
+interface MatchingReadRepository {
+ +readApprovedEligibleWithBalances(now): Snapshot
 }
 interface AllocationRepository {
+ +findById(id): Allocation
+ +lockById(id): Allocation
  +findByCommandId(id): Allocation
- +sumByStatus(entityId, statuses): Integer
+ +sumHeldAndDelivered(parentType, parentId): Balance
+ +insert(allocation): Allocation
  +save(allocation): Allocation
 }
 interface UnitOfWork {
@@ -21,47 +36,120 @@ interface UnitOfWork {
  +rollback()
 }
 interface AuditPort {
- +record(actor, action, entity, reason)
+ +record(actor, action, entityType, entityId, reason, evidenceRef)
 }
 interface OutboxPort {
  +enqueue(event)
 }
+interface EvidencePort {
+ +validateAccess(actor, evidenceRef)
+}
+class IdentityService {
+ +register(input): User
+ +authenticate(credentials): Session
+ +editProfile(actor, input): User
+ +verifyOrganization(actor, userId, decision, reason): User
+}
+class DonationService {
+ +submit(actor,input): Donation
+ +resubmit(actor,id,input): Donation
+}
+class RequestService {
+ +submit(actor,input): AidRequest
+ +resubmit(actor,id,input): AidRequest
+}
+class CampaignService {
+ +submit(actor,input): Campaign
+ +resubmit(actor,id,input): Campaign
+ +close(actor,id,reason): Campaign
+}
 class MatchingService {
- +propose(actor, now): List
+ +propose(actor): List
 }
 class AllocationService {
- +reserve(actor, commandId, proposal): Allocation
- +dispatch(actor, id, reference)
- +confirm(actor, id)
- +dispute(actor, id, reason)
- +resolve(actor, id, outcome, reason)
- +cancel(actor, id, reason)
+ +reserve(actor,commandId,donationId,requestId,q): Allocation
+ +dispatch(actor,id,reference,date): Allocation
+ +confirm(actor,id): Allocation
+ +dispute(actor,id,reason): Allocation
+ +resolve(actor,id,outcome,reason,evidenceRef): Allocation
+ +cancel(actor,id,reason): Allocation
 }
 class ReviewService {
- +decide(actor, entity, decision, reason)
+ +decide(actor,entityType,id,decision,reason,priority): Result
 }
 class AuthorizationPolicy {
- +requireRole(actor, role)
- +requireOwner(actor, entity)
+ +requireRole(actor,role)
+ +requireActive(actor)
+ +requireOwner(actor,entity)
 }
 class ReportService {
- +query(actor, filters): Report
+ +query(actor,filters): Report
 }
-MatchingService ..> DonationRepository
-MatchingService ..> RequestRepository
-MatchingService ..> AllocationRepository
-MatchingService ..> AuthorizationPolicy
+interface ReportReadRepository {
+ +queryScoped(scope,filters): Report
+}
+class NotificationService {
+ +listOwn(actor): List
+ +markRead(actor,id): Notification
+}
+class NotificationWorker {
+ +processNext(): Boolean
+}
+interface NotificationRepository {
+ +listByUser(userId): List
+ +markRead(userId,id): Notification
+ +insertIfAbsent(userId,eventId,message)
+}
+interface OutboxRepository {
+ +claimNext(): OutboxEvent
+ +markProcessed(eventId)
+ +incrementAttemptsIfUnprocessed(eventId)
+}
+IdentityService ..> UserRepository
+IdentityService ..> UnitOfWork
+IdentityService ..> AuditPort
+IdentityService ..> OutboxPort
+DonationService ..> DonationRepository
+DonationService ..> CampaignRepository
+RequestService ..> RequestRepository
+RequestService ..> CampaignRepository
+RequestService ..> EvidencePort
+CampaignService ..> CampaignRepository
+MatchingService ..> MatchingReadRepository
 AllocationService ..> DonationRepository
 AllocationService ..> RequestRepository
 AllocationService ..> AllocationRepository
-AllocationService ..> UnitOfWork
+AllocationService ..> EvidencePort
+ReviewService ..> DonationRepository
+ReviewService ..> RequestRepository
+ReviewService ..> CampaignRepository
+ReviewService ..> IdentityService : organization verification
+ReviewService ..> EvidencePort
+ReportService ..> ReportReadRepository
+NotificationService ..> NotificationRepository
+NotificationWorker ..> NotificationRepository
+NotificationWorker ..> OutboxRepository
+NotificationWorker ..> UnitOfWork
+IdentityService ..> AuthorizationPolicy
+DonationService ..> AuthorizationPolicy
+RequestService ..> AuthorizationPolicy
+CampaignService ..> AuthorizationPolicy
+MatchingService ..> AuthorizationPolicy
 AllocationService ..> AuthorizationPolicy
+ReviewService ..> AuthorizationPolicy
+ReportService ..> AuthorizationPolicy
+NotificationService ..> AuthorizationPolicy
+DonationService ..> UnitOfWork
+DonationService ..> AuditPort
+RequestService ..> UnitOfWork
+RequestService ..> AuditPort
+CampaignService ..> UnitOfWork
+CampaignService ..> AuditPort
+CampaignService ..> OutboxPort
+AllocationService ..> UnitOfWork
 AllocationService ..> AuditPort
 AllocationService ..> OutboxPort
-ReviewService ..> AuthorizationPolicy
 ReviewService ..> UnitOfWork
 ReviewService ..> AuditPort
 ReviewService ..> OutboxPort
-ReportService ..> AuthorizationPolicy
-ReportService ..> AllocationRepository
 @enduml

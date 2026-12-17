@@ -1,20 +1,19 @@
 digraph G {
-graph [rankdir=LR,bgcolor="white",pad=0.3,labelloc=t,label="Content objects | donor",fontname="DejaVu Sans"];
-node [shape=box,style="rounded,filled",fillcolor="#eef6f4",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
-edge [color="#56717a",style=dashed];
-Hub [label="Workspace / navigation"];
-RoleDashboard [label="RoleDashboard\n\nAllocation review\nCampaign closure\nCampaign summary\nMatch proposals\nMy allocation\nMy donation\nMy request\nNew campaign\nNew donation\nNew request\nReview queue"];
-Hub -> RoleDashboard;
-DonationForm [label="DonationForm\nCampaign\nCategory\nExpiry (optional)\nQuantity\nRegion\nUnit\nCancel\nSubmit for review"];
-Hub -> DonationForm;
-SubmissionDetail [label="SubmissionDetail\n\nBack to dashboard"];
-Hub -> SubmissionDetail;
-AllocationCard [label="AllocationCard\n\nBack to dashboard\nConfirm receipt\nRecord dispatch\nReport discrepancy"];
-Hub -> AllocationCard;
-DispatchForm [label="DispatchForm\nDispatch date\nDispatch reference\nCancel\nRecord dispatch"];
-Hub -> DispatchForm;
-Feedback [label="Feedback\n\nBack to allocation review\nBack to dashboard\nRefresh proposals\nRegenerate proposals\nReturn to queue\nReturn to sign in"];
-Hub -> Feedback;
-CorrectionDetail [label="CorrectionDetail\n\nBack to dashboard\nCorrect and resubmit"];
-Hub -> CorrectionDetail;
+graph [rankdir=LR,bgcolor="white",pad=0.3,labelloc=t,label="Content objects | donor"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",fontname="DejaVu Sans"];
+Hub [label="donor workspace"];
+S03 [label="S03 Donor dashboard\nRoleDashboard\nNew donation\nMy donation\nMy allocation\nEdit own profile\nRead own notifications\nView authorized reports"];
+Hub -> S03;
+S07 [label="S07 Submit donation\nDonationForm\nCategory\nUnit\nQuantity\nRegion\nCampaign\nExpiry (optional)\nSubmit for review\nCancel"];
+Hub -> S07;
+S09 [label="S09 Submission detail\nSubmissionDetail\nreference\napprovalStatus\nreviewReason\ncategory\nquantity\nregion\nBack to dashboard\nView correction reason (RETURNED)"];
+Hub -> S09;
+S14 [label="S14 Allocation — donor\nAllocationCard\nallocationId\nstatus\nquantity\ndispatch reference\nRecord dispatch\nBack to dashboard"];
+Hub -> S14;
+S15 [label="S15 Record dispatch\nDispatchForm\nDispatch reference\nReported dispatch date\nRecord dispatch\nCancel"];
+Hub -> S15;
+S26 [label="S26 Dispatch recorded\nFeedback\nBack to dashboard"];
+Hub -> S26;
+S38 [label="S38 Submission needs correction\nCorrectionDetail\nsubmissionId\napprovalStatus\nreason\nCorrect and resubmit\nBack to dashboard"];
+Hub -> S38;
 }

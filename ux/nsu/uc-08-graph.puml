@@ -1,5 +1,5 @@
 @startuml
-title UC-08 - Confirm receipt (graph)
+title UC-08 - Confirm receipt / dispute (graph)
 skinparam shadowing false
 left to right direction
 state "S04 Recipient dashboard" as S04
@@ -9,10 +9,16 @@ state "S28 Receipt confirmed" as S28
 state "S27 Report discrepancy" as S27
 state "S33 Dispute submitted" as S33
 [*] --> S04
-S04 --> S16 : continue
-S16 --> S17 : continue
-S17 --> S28 : continue
-S16 --> S27 : discrepancy
-S27 --> S33 : submit dispute
-S17 --> S16 : cancel
+S04 --> S16 : own allocation
+S16 --> S17 : DISPATCHED / confirm full receipt
+S17 --> S17 : missing confirmation
+S17 --> S28 : DELIVERED / idempotent confirmation
+S16 --> S27 : DISPATCHED / discrepancy
+S27 --> S27 : invalid reason
+S27 --> S33 : DISPUTED committed
+S17 --> S16 : cancel / conflict
+S27 --> S16 : cancel / conflict
+S16 --> S04 : back
+S28 --> S04 : back
+S33 --> S04 : back
 @enduml

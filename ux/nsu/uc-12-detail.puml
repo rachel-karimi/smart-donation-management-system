@@ -8,6 +8,9 @@ class "S06 Admin dashboard" as S06 <<NavigationUnit>> {
   Match proposals()
   Allocation review()
   Campaign closure()
+  Edit own profile()
+  Read own notifications()
+  View authorized reports()
 }
 class "S21 Close campaign" as S21 <<NavigationUnit>> {
   content : ClosureForm
@@ -19,7 +22,9 @@ class "S32 Campaign closed" as S32 <<NavigationUnit>> {
   content : Feedback
   Back to dashboard()
 }
-S06 --> S21 : continue
-S21 --> S32 : continue
-S21 --> S06 : cancel
+S06 --> S21 : select ACTIVE campaign
+S21 --> S21 : missing reason
+S21 --> S32 : CLOSED committed
+S21 --> S06 : cancel / conflict
+S32 --> S06 : back
 @enduml

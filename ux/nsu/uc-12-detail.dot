@@ -1,11 +1,13 @@
 digraph G {
-graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-12 | Close campaign - detail"];
-node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
-edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
-S06 [label="S06 Admin dashboard\nRoleDashboard\nReview queue\nMatch proposals\nAllocation review\nCampaign closure"];
+graph [rankdir=LR,bgcolor="white",pad=0.25,labelloc=t,label="UC-12 | Close campaign (detail)"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",fontname="DejaVu Sans"];
+edge [fontname="DejaVu Sans",fontsize=10];
+S06 [label="S06 Admin dashboard\nRoleDashboard\nReview queue\nMatch proposals\nAllocation review\nCampaign closure\nEdit own profile\nRead own notifications\nView authorized reports"];
 S21 [label="S21 Close campaign\nClosureForm\nReason\nConfirm closure\nCancel"];
 S32 [label="S32 Campaign closed\nFeedback\nBack to dashboard"];
-S06 -> S21 [label="continue"];
-S21 -> S32 [label="continue"];
-S21 -> S06 [label="cancel"];
+S06 -> S21 [label="select ACTIVE campaign"];
+S21 -> S21 [label="missing reason"];
+S21 -> S32 [label="CLOSED committed"];
+S21 -> S06 [label="cancel / conflict"];
+S32 -> S06 [label="back"];
 }

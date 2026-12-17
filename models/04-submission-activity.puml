@@ -1,28 +1,44 @@
 @startuml
-title Submission Activity
+title Submit, correct and review donation / request / campaign
 skinparam shadowing false
 start
-:Authenticate and authorize role;
-if (Allowed?) then (yes)
-  :Enter donation or request details;
-  :Validate quantity, category, unit, region and campaign;
-  while (Invalid input?) is (yes)
-    :Show field errors and correct input;
-    :Revalidate;
+:Authenticate actor and check permitted role/account;
+if (Authorized?) then (yes)
+  :Enter or correct own submission;
+  :Validate fields and category/unit;
+  while (Field errors?) is (yes)
+    :Show errors / correct input;
+    :Validate fields;
   endwhile (no)
-  :Save PENDING_REVIEW;
-  :Admin reviews submission;
-  if (Decision?) then (approve)
-    :Verify priority if request;
-    :Set APPROVED and approvedAt;
-  elseif (Return for correction?) then (return)
+  :Begin transaction;
+  :For scoped aid: lock selected campaign first;
+  :For correction: lock existing record / recheck ownership and RETURNED;
+  :If scoped aid: check campaign ACTIVE, date interval and category/unit;
+  if (State and scope still valid?) then (yes)
+    :Create/update PENDING_REVIEW /\nclear review-derived attributes;
+    :Write audit event / commit;
+  else (no)
+    :Rollback / return conflict / field errors;
+    stop
+  endif
+else (no)
+  :Reject access;
+  stop
+endif
+:Wait for admin decision (separate request);
+:Authorize admin / begin transaction /\nlock record and require PENDING_REVIEW;
+if (Valid pending state, decision, reason and all approval guards?) then (yes)
+  if (Approve?) then (yes)
+    :Donation/request = APPROVED + approvedAt /\nrequest approval requires priority 1..5 /\ncampaign approval requires endAt > server now;
+    :For campaign set ACTIVE;
+  elseif (Return?) then (yes)
     :Set RETURNED;
   else (reject)
     :Set REJECTED;
   endif
-  :Record decision and queue notification atomically;
+  :Write decision audit + outbox event /\ncommit atomically;
 else (no)
-  :Reject access;
+  :Rollback / return error;
 endif
 stop
 @enduml

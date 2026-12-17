@@ -1,23 +1,29 @@
 @startuml
-title Matching Activity
+title Deterministic matching (read-only)
 skinparam shadowing false
 start
-:Authorize administrator;
-:Read consistent snapshot of approved items and balances;
-:Filter expired or exhausted donations and exhausted requests;
-:Sort requests by priority DESC, approval time ASC, ID ASC;
-while (More eligible requests?) is (yes)
-  :Select next request;
-  :Filter by category, unit, region and campaign scope;
-  :Sort donors by expiry ASC (null last), approval time and ID;
-  while (Candidate remains and request balance > 0?) is (yes)
-    :Select next donation;
-    :q = min(local donation balance, local request balance);
-    if (q > 0?) then (yes)
-      :Emit candidate and decrement local balances;
-    endif
-  endwhile (no)
+:Authorize active administrator;
+if (Authorized?) then (yes)
+ :Read one consistent DB snapshot /\nserver now in UTC;
+else (no)
+ :Deny;
+ stop
+endif
+:Select APPROVED donations and requests /\nexclude expired donations and balances <= 0;
+:Calculate local outstanding = total - held - delivered;
+:Sort requests by verified priority DESC,\napprovedAt ASC, id ASC;
+while (More requests?) is (yes)
+ :Select request;
+ :Filter donations by same category, unit, region,\nand campaign ID (both null allowed);
+ :Sort donations by expiry ASC (null last),\napprovedAt ASC, id ASC;
+ while (More compatible donations and local request balance > 0?) is (yes)
+  :Select donation;
+  :q = min(local donation balance, local request balance);
+  if (q > 0?) then (yes)
+   :Emit candidate(donationId, requestId, q) /\ndecrement both local balances;
+  endif
+ endwhile (no)
 endwhile (no)
-:Return proposals without database writes;
+:Return candidate list (possibly empty) /\nno writes and no guarantee of future availability;
 stop
 @enduml

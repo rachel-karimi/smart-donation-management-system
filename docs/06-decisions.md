@@ -18,3 +18,10 @@ Original source: coursework brief; phase 1 (requirements, use cases, activity/st
 | D12 | No documented concurrency control | Row lock order, unique idempotency key, transactional revalidation |
 
 Open decisions: real payment handling, eligibility rules for sensitive evidence, privacy retention period, cross-region aid, multi-role accounts, campaign target policy and handling partial receipt. These should be stakeholder-reviewed before implementation. No native Visual Paradigm file or verified VP render is supplied; phase 4 includes browser-rendered wireframes and Graphviz SVGs.
+
+## Diagram revision (proposed v2.2 design)
+- D13: Use one Campaign.status enum, eliminating contradictory approval/lifecycle combinations. Date interval is a separate submission guard.
+- D14: Require actor-bound reservation replay and current balances after deterministic locks; unique collision handled after rollback.
+- D15: Represent organization verification in account state diagram (19), use existing review flow and plan limited organization workspace.
+- D16: Use server timestamps, preserve user-reported dispatch date separately, include priority evidence/description/audit evidence references in persistence.
+- D17: Claim, deduplicate, mark outbox processed in one transaction for in-app delivery. Preserve original demo; revised UX design has guarded routes and role-local view models.

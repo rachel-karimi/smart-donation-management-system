@@ -1,15 +1,30 @@
 @startuml
-title Outbox Sequence
+title Transactional outbox — retry-safe in-app notifications
 skinparam shadowing false
 participant NotificationWorker as Worker
 database PostgreSQL as DB
-Worker -> DB : claim unprocessed event
-Worker -> Worker : derive authorized recipients
-loop each recipient
-  Worker -> DB : insert notification if absent
-UNIQUE(user_id,event_id)
+loop poll
+ Worker -> DB : BEGIN; select one unprocessed event\nFOR UPDATE SKIP LOCKED
+ alt event found
+  DB --> Worker : immutable event payload with recipient IDs
+  Worker -> Worker : construct non-sensitive messages
+  loop each recipient
+   Worker -> DB : INSERT notification ON CONFLICT\n(user_id,event_id) DO NOTHING
+  end
+  alt all inserts succeed
+   Worker -> DB : UPDATE processed_at; COMMIT
+  else transient failure
+   Worker -> DB : ROLLBACK
+   Worker -> DB : separate guarded increment of attempts\nWHERE processed_at IS NULL
+   Worker -> Worker : backoff; log non-sensitive failure
+  end
+ else none
+  Worker -> DB : COMMIT
+ end
 end
-Worker -> DB : mark event processed
-note over Worker,DB : Failure leaves event retryable;
-notification insert is idempotent.
+note over Worker,DB
+ Notifications and processed flag commit together.
+ Crash before commit releases lock; retry is safe.
+ Audit/outbox were written in the domain transaction.
+end note
 @enduml

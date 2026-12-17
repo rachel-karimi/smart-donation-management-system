@@ -6,19 +6,39 @@ state "S01 Sign in" as S01
 state "S02 Create account" as S02
 state "S24 Registration submitted" as S24
 state "S03 Donor dashboard" as S03
-state "S36 Edit profile" as S36
-state "S37 Profile saved" as S37
 state "S04 Recipient dashboard" as S04
 state "S05 Organization dashboard" as S05
 state "S06 Admin dashboard" as S06
+state "Limited organization workspace (planned)" as LORG
+state "S36 Edit profile" as S36
+state "S37 Profile saved" as S37
 [*] --> S01
-S01 --> S02 : continue
-S02 --> S24 : continue
-S24 --> S01 : continue
-S01 --> S03 : continue
-S03 --> S36 : continue
-S36 --> S37 : continue
-S01 --> S04 : recipient sign-in
-S01 --> S05 : verified organization
-S01 --> S06 : provisioned admin
+S01 --> S02 : create account
+S01 --> S01 : invalid credentials
+S02 --> S02 : invalid / admin role denied
+S02 --> S24 : register permitted role
+S02 --> S01 : back
+S24 --> S01 : sign in
+S01 --> S03 : DONOR
+S01 --> S04 : RECIPIENT
+S01 --> S05 : verified ORGANIZATION
+S01 --> S06 : provisioned ADMIN
+S01 --> LORG : organization not ACTIVE
+S03 --> S36 : edit own profile
+S04 --> S36 : edit own profile
+S05 --> S36 : edit own profile
+S06 --> S36 : edit own profile
+LORG --> S36 : edit own profile
+S36 --> S36 : invalid profile
+S36 --> S37 : save
+S36 --> S03 : cancel / own role
+S36 --> S04 : cancel / own role
+S36 --> S05 : cancel / own role
+S36 --> S06 : cancel / own role
+S36 --> LORG : cancel / own role
+S37 --> S03 : own role
+S37 --> S04 : own role
+S37 --> S05 : own role
+S37 --> S06 : own role
+S37 --> LORG : own role
 @enduml

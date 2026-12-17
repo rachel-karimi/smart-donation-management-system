@@ -1,14 +1,20 @@
 digraph G {
-graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-03 | Submit request - graph"];
-node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
-edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+graph [rankdir=LR,bgcolor="white",pad=0.25,labelloc=t,label="UC-03 | Submit request (graph)"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",fontname="DejaVu Sans"];
+edge [fontname="DejaVu Sans",fontsize=10];
 S04 [label="S04 Recipient dashboard"];
 S08 [label="S08 Submit aid request"];
 S09 [label="S09 Submission detail"];
 S38 [label="S38 Submission needs correction"];
-start [shape=point,label=""]; start -> S04;
-S04 -> S08 [label="continue"];
-S08 -> S09 [label="continue"];
-S09 -> S38 [label="returned by admin"];
-S38 -> S08 [label="correct/resubmit"];
+start [shape=point,label=""];
+start -> S04;
+S04 -> S08 [label="new submission"];
+S04 -> S09 [label="view own submission"];
+S08 -> S08 [label="invalid fields / scope conflict"];
+S08 -> S09 [label="valid submit or resubmit"];
+S08 -> S04 [label="cancel"];
+S09 -> S38 [label="RETURNED / own record"];
+S38 -> S08 [label="correct same submission ID"];
+S38 -> S04 [label="back"];
+S09 -> S04 [label="back"];
 }

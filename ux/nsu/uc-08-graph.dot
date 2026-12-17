@@ -1,18 +1,25 @@
 digraph G {
-graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.35,ranksep=0.5,fontname="DejaVu Sans",labelloc=t,label="UC-08 | Confirm receipt - graph"];
-node [shape=box,style="rounded,filled",fillcolor="#eaf4f2",color="#4b817b",fontname="DejaVu Sans",fontsize=11];
-edge [color="#56717a",fontname="DejaVu Sans",fontsize=9];
+graph [rankdir=LR,bgcolor="white",pad=0.25,labelloc=t,label="UC-08 | Confirm receipt / dispute (graph)"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f4",fontname="DejaVu Sans"];
+edge [fontname="DejaVu Sans",fontsize=10];
 S04 [label="S04 Recipient dashboard"];
 S16 [label="S16 Allocation — recipient"];
 S17 [label="S17 Confirm full receipt"];
 S28 [label="S28 Receipt confirmed"];
 S27 [label="S27 Report discrepancy"];
 S33 [label="S33 Dispute submitted"];
-start [shape=point,label=""]; start -> S04;
-S04 -> S16 [label="continue"];
-S16 -> S17 [label="continue"];
-S17 -> S28 [label="continue"];
-S16 -> S27 [label="discrepancy"];
-S27 -> S33 [label="submit dispute"];
-S17 -> S16 [label="cancel"];
+start [shape=point,label=""];
+start -> S04;
+S04 -> S16 [label="own allocation"];
+S16 -> S17 [label="DISPATCHED / confirm full receipt"];
+S17 -> S17 [label="missing confirmation"];
+S17 -> S28 [label="DELIVERED / idempotent confirmation"];
+S16 -> S27 [label="DISPATCHED / discrepancy"];
+S27 -> S27 [label="invalid reason"];
+S27 -> S33 [label="DISPUTED committed"];
+S17 -> S16 [label="cancel / conflict"];
+S27 -> S16 [label="cancel / conflict"];
+S16 -> S04 [label="back"];
+S28 -> S04 [label="back"];
+S33 -> S04 [label="back"];
 }

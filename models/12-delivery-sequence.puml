@@ -1,25 +1,40 @@
 @startuml
-title Delivery Sequence
+title Dispatch, receipt, dispute and admin settlement
 skinparam shadowing false
+actor Donor as D
 actor Recipient as R
-boundary "Recipient UI" as UI
+actor Administrator as A
+boundary "Role UI / API" as UI
 control AllocationService as AS
 participant "Unit of Work / Repositories" as Repo
 database PostgreSQL as DB
-R -> UI : Confirm receipt or report discrepancy
-UI -> AS : confirm(actor,id) / dispute(actor,id,reason)
-AS -> Repo : begin; lock donation, request, allocation
-Repo -> DB : SELECT FOR UPDATE
-AS -> AS : check owner and status DISPATCHED
-alt authorized and valid
-  AS -> Repo : save DELIVERED or DISPUTED + audit + outbox
-  Repo -> DB : COMMIT
-  AS --> UI : updated status
-else already confirmed with same intent
-  AS -> Repo : end transaction
-  AS --> UI : existing DELIVERED
-else invalid / unauthorized
-  Repo -> DB : ROLLBACK
-  AS --> UI : reject
+alt dispatch
+ D -> UI : reference + reported dispatch date
+ UI -> AS : dispatch(actor,id,reference,date)
+else receipt / dispute
+ R -> UI : confirm full receipt or submit reason
+ UI -> AS : confirm(actor,id) / dispute(actor,id,reason)
+else cancel / resolve
+ A -> UI : cancellation reason / outcome + evidence
+ UI -> AS : cancel(actor,id,reason) / resolve(actor,id,outcome,reason,evidenceRef)
+end
+AS -> AS : authenticate + precheck permitted role
+AS -> Repo : BEGIN; locate immutable parent IDs;\nlock donation -> request -> allocation
+Repo -> DB : SELECT ... FOR UPDATE in order
+AS -> AS : recheck role + ownership on locked data
+alt unauthorized
+ AS -> Repo : rollback
+ AS --> UI : 403 / 404
+else authorized same full receipt already DELIVERED
+ AS -> Repo : end transaction
+ AS --> UI : existing DELIVERED; no duplicate event
+else authorized and valid state/inputs
+ AS -> AS : enforce transition rules from model 08;\nserver timestamp; expiry check on dispatch
+ AS -> Repo : save status + timestamps + audit(reason/evidence) + outbox
+ Repo -> DB : UPDATE / INSERT / COMMIT
+ AS --> UI : updated allocation
+else invalid / stale
+ AS -> Repo : rollback
+ AS --> UI : 409 / 422
 end
 @enduml
